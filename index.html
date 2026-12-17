@@ -4,13 +4,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-  <title>Student Marks &amp; Grace Manager</title>
+  <title>Student Marks &amp; Grace Manager — Pro Result Designer</title>
+  <style id="dynamicPageStyle">
+    @page { size: A4 portrait; margin: 12mm; }
+  </style>
   <style>
-    /* =========================================
+    /* =====================================================================
        1. DESIGN TOKENS & STRICT RESET
-       ========================================= */
+       ===================================================================== */
     :root {
-      --bg-page: #f1f5f9;
+      --bg-page: #f3f4f6;
       --bg-card: #ffffff;
       --text-main: #0f172a;
       --text-muted: #64748b;
@@ -42,7 +45,7 @@
       --radius-md: 12px;
       --radius-sm: 8px;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.28);
+      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.28);
     }
 
     *, *::before, *::after {
@@ -55,13 +58,13 @@
       width: 100%;
       min-height: 100%;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-page);
+      background: var(--bg-page);
       color: var(--text-main);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    button, input, textarea {
+    button, input, textarea, select {
       font-family: inherit;
       font-size: inherit;
     }
@@ -73,23 +76,30 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* =========================================
-       2. MAIN CONTAINER (Mobile-first, full width)
-       ========================================= */
+    /* =====================================================================
+       2. MAIN LAYOUT (Full-width mobile, centered max 900px desktop)
+       ===================================================================== */
     .app-container {
       width: 100%;
-      max-width: 720px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 12px 12px 28px;
+      padding: 10px 10px 32px;
       display: flex;
       flex-direction: column;
       gap: 12px;
       overflow-x: hidden;
     }
 
-    /* =========================================
+    @media (min-width: 640px) {
+      .app-container {
+        padding: 18px 20px 40px;
+        gap: 14px;
+      }
+    }
+
+    /* =====================================================================
        3. SCHOOL & ASSESSMENT HEADER CARD
-       ========================================= */
+       ===================================================================== */
     .header-card {
       width: 100%;
       background: var(--bg-card);
@@ -106,7 +116,7 @@
 
     .header-card:hover, .header-card:active {
       border-color: #93c5fd;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.09);
     }
 
     .header-top {
@@ -117,11 +127,11 @@
     }
 
     .logo-box {
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      background: #f8fafc;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -137,12 +147,11 @@
       display: none;
     }
 
-    .logo-placeholder {
-      font-size: 10px;
+    .logo-monogram {
+      font-size: 18px;
       font-weight: 800;
-      color: #64748b;
-      letter-spacing: 0.04em;
-      text-align: center;
+      color: var(--primary);
+      letter-spacing: 0.03em;
     }
 
     .header-title-wrap {
@@ -155,19 +164,23 @@
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.25;
-      word-wrap: break-word;
+      word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+      .school-name { font-size: 20px; }
     }
 
     .edit-hint {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 500;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
     .edit-icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       background: #f1f5f9;
       color: #334155;
@@ -182,7 +195,7 @@
       flex-wrap: wrap;
       gap: 6px;
       width: 100%;
-      padding-top: 8px;
+      padding-top: 9px;
       border-top: 1px dashed var(--border);
     }
 
@@ -194,7 +207,7 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 4px 10px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: #334155;
       max-width: 100%;
     }
@@ -207,16 +220,16 @@
     }
 
     .meta-pill span {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* =========================================
-       4. COMPACT 4-COLUMN SUMMARY STRIP
-       ========================================= */
+    /* =====================================================================
+       4. 4-COLUMN SUMMARY STRIP
+       ===================================================================== */
     .summary-grid {
       width: 100%;
       display: grid;
@@ -249,30 +262,23 @@
       line-height: 1.1;
     }
 
-    .stat-pass {
-      background-color: var(--pass-bg);
-      color: var(--pass-text);
-      border-color: rgba(0, 0, 0, 0.06);
+    .stat-sub {
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-top: 2px;
     }
-    .stat-pass .stat-label { color: inherit; opacity: 0.8; }
 
-    .stat-fail {
-      background-color: var(--fail-bg);
-      color: var(--fail-text);
-      border-color: rgba(0, 0, 0, 0.06);
-    }
-    .stat-fail .stat-label { color: inherit; opacity: 0.8; }
+    .stat-pass { background: var(--pass-bg); color: var(--pass-text); border-color: rgba(0,0,0,0.06); }
+    .stat-pass .stat-label { color: inherit; opacity: 0.82; }
+    .stat-fail { background: var(--fail-bg); color: var(--fail-text); border-color: rgba(0,0,0,0.06); }
+    .stat-fail .stat-label { color: inherit; opacity: 0.82; }
+    .stat-conv { background: var(--conv-bg); color: var(--conv-text); border-color: rgba(0,0,0,0.06); }
+    .stat-conv .stat-label { color: inherit; opacity: 0.82; }
 
-    .stat-conv {
-      background-color: var(--conv-bg);
-      color: var(--conv-text);
-      border-color: rgba(0, 0, 0, 0.06);
-    }
-    .stat-conv .stat-label { color: inherit; opacity: 0.8; }
-
-    /* =========================================
-       5. CLEAN 5-BUTTON ACTION TOOLBAR
-       ========================================= */
+    /* =====================================================================
+       5. COMPACT ACTION TOOLBAR
+       ===================================================================== */
     .toolbar {
       width: 100%;
       display: grid;
@@ -286,51 +292,39 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 10px 4px;
+      min-height: 54px;
+      padding: 8px 4px;
       border-radius: var(--radius-md);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease;
       min-width: 0;
-      white-space: nowrap;
+      text-align: center;
+      line-height: 1.15;
     }
 
-    .tool-btn:active {
-      transform: scale(0.96);
+    @media (min-width: 640px) {
+      .tool-btn {
+        flex-direction: row;
+        min-height: 44px;
+        font-size: 13px;
+        gap: 7px;
+      }
     }
 
-    .tool-btn svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
+    .tool-btn:active { transform: scale(0.96); }
+    .tool-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-    .btn-add {
-      background: var(--primary);
-      color: #ffffff;
-    }
-    .btn-bulk {
-      background: #ffffff;
-      color: #1e293b;
-      border: 1px solid var(--border-strong);
-    }
-    .btn-grace {
-      background: var(--amber);
-      color: #ffffff;
-    }
-    .btn-settings {
-      background: var(--slate-btn);
-      color: #ffffff;
-    }
-    .btn-export {
-      background: var(--emerald);
-      color: #ffffff;
-    }
+    .btn-add { background: var(--primary); color: #fff; }
+    .btn-bulk { background: #fff; color: #1e293b; border: 1px solid var(--border-strong); }
+    .btn-grace { background: var(--amber); color: #fff; }
+    .btn-settings { background: var(--slate-btn); color: #fff; }
+    .btn-export { background: var(--emerald); color: #fff; }
 
-    /* =========================================
+    /* =====================================================================
        6. FULL-WIDTH 3-COLUMN MARKS TABLE
-       ========================================= */
+       ===================================================================== */
     .table-card {
       width: 100%;
       background: var(--bg-card);
@@ -361,19 +355,9 @@
       text-align: left;
     }
 
-    .col-sr {
-      width: 48px;
-      text-align: center !important;
-    }
-
-    .col-name {
-      width: auto;
-    }
-
-    .col-marks {
-      width: 98px;
-      text-align: center !important;
-    }
+    .col-sr { width: 52px; text-align: center !important; }
+    .col-name { width: auto; }
+    .col-marks { width: 102px; text-align: center !important; }
 
     .max-sub {
       display: block;
@@ -385,31 +369,16 @@
     }
 
     .marks-table tbody tr {
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
       cursor: pointer;
-      transition: filter 0.15s ease;
+      transition: filter 0.12s ease;
     }
+    .marks-table tbody tr:last-child { border-bottom: none; }
+    .marks-table tbody tr:active { filter: brightness(0.95); }
 
-    .marks-table tbody tr:last-child {
-      border-bottom: none;
-    }
-
-    .marks-table tbody tr:active {
-      filter: brightness(0.96);
-    }
-
-    .row-pass {
-      background-color: var(--pass-bg);
-      color: var(--pass-text);
-    }
-    .row-fail {
-      background-color: var(--fail-bg);
-      color: var(--fail-text);
-    }
-    .row-conv {
-      background-color: var(--conv-bg);
-      color: var(--conv-text);
-    }
+    .row-pass { background: var(--pass-bg); color: var(--pass-text); }
+    .row-fail { background: var(--fail-bg); color: var(--fail-text); }
+    .row-conv { background: var(--conv-bg); color: var(--conv-text); }
 
     .marks-table td {
       padding: 12px 10px;
@@ -417,53 +386,31 @@
       vertical-align: middle;
     }
 
-    .cell-sr {
-      text-align: center;
-      font-weight: 700;
-      opacity: 0.8;
-    }
-
-    .cell-name {
-      font-weight: 600;
-      word-break: break-word;
-    }
-
-    .cell-marks {
-      text-align: center;
-    }
+    .cell-sr { text-align: center; font-weight: 700; opacity: 0.85; }
+    .cell-name { font-weight: 600; word-break: break-word; }
+    .cell-marks { text-align: center; }
 
     .mark-pill {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.62);
       border: 1px solid rgba(0, 0, 0, 0.08);
       border-radius: 10px;
       padding: 4px 10px;
-      min-width: 56px;
+      min-width: 58px;
     }
 
-    .mark-num {
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .mark-orig {
-      font-size: 9.5px;
-      font-weight: 700;
-      opacity: 0.85;
-      margin-top: 2px;
-      white-space: nowrap;
-    }
+    .mark-num { font-size: 15px; font-weight: 800; line-height: 1.1; }
+    .mark-orig { font-size: 9.5px; font-weight: 700; opacity: 0.88; margin-top: 2px; white-space: nowrap; }
 
     .empty-state {
       padding: 36px 16px !important;
       text-align: center;
       color: var(--text-muted);
       font-size: 13.5px;
-      background: #ffffff;
+      background: #fff;
     }
 
     .table-footer {
@@ -479,83 +426,55 @@
       color: #475569;
     }
 
-    .legend-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 600;
-    }
-
+    .legend-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
     .swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      display: inline-block;
+      width: 11px; height: 11px; border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.12); display: inline-block;
     }
+    .tap-tip { font-style: italic; color: #94a3b8; }
 
-    .tap-tip {
-      font-style: italic;
-      color: #94a3b8;
-    }
-
-    /* =========================================
+    /* =====================================================================
        7. MODAL / POPUP SHEETS
-       ========================================= */
+       ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.52);
+      background: rgba(15, 23, 42, 0.54);
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 0;
       z-index: 100;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
       width: 100%;
-      max-width: 500px;
+      max-width: 560px;
       max-height: 92vh;
       overflow-y: auto;
-      background: #ffffff;
+      background: #fff;
       border-radius: 20px 20px 0 0;
       box-shadow: var(--shadow-lg);
-      padding: 18px 18px 22px;
+      padding: 18px 16px 24px;
       animation: slideUp 0.2s ease-out;
     }
 
-    @media (min-width: 540px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 16px;
-      }
-      .modal-sheet {
-        border-radius: 20px;
-        animation: popIn 0.18s ease-out;
-      }
+    .modal-sheet.wide { max-width: 720px; }
+
+    @media (min-width: 580px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 20px; padding: 20px 22px 24px; animation: popIn 0.18s ease-out; }
     }
 
     @keyframes slideUp {
-      from { transform: translateY(40px); opacity: 0.7; }
+      from { transform: translateY(36px); opacity: 0.7; }
       to { transform: translateY(0); opacity: 1; }
     }
-
     @keyframes popIn {
-      from { transform: scale(0.95); opacity: 0; }
+      from { transform: scale(0.96); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
 
@@ -564,17 +483,13 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
+      gap: 10px;
     }
-
-    .modal-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
+    .modal-title { font-size: 17px; font-weight: 800; color: var(--text-main); }
 
     .close-btn {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: #f1f5f9;
       color: #475569;
@@ -583,18 +498,33 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
-    .form-stack {
+    .form-stack { display: flex; flex-direction: column; gap: 12px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+    @media (max-width: 440px) {
+      .form-row-3 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .section-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
     }
 
     .field-label {
@@ -602,32 +532,45 @@
       font-size: 12px;
       font-weight: 700;
       color: #475569;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
-    .text-input, .textarea-input {
+    .text-input, .select-input, .textarea-input {
       width: 100%;
+      min-height: 40px;
       border: 1px solid var(--border-strong);
-      border-radius: 11px;
-      padding: 10px 12px;
+      border-radius: 10px;
+      padding: 8px 11px;
       font-size: 14px;
       color: var(--text-main);
-      background: #ffffff;
+      background: #fff;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
-    .text-input:focus, .textarea-input:focus {
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
-
     .textarea-input {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12.5px;
       line-height: 1.5;
       resize: vertical;
     }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
 
     .logo-upload-box {
       display: flex;
@@ -638,27 +581,19 @@
       border-radius: 12px;
       padding: 12px;
     }
-
     .logo-preview-lg {
       width: 60px;
       height: 60px;
       border-radius: 12px;
       border: 1px dashed var(--border-strong);
-      background: #ffffff;
+      background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
     }
-
-    .logo-preview-lg img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 3px;
-      display: none;
-    }
+    .logo-preview-lg img { width: 100%; height: 100%; object-fit: contain; padding: 3px; display: none; }
 
     .modal-actions {
       display: flex;
@@ -666,106 +601,130 @@
       justify-content: flex-end;
       gap: 8px;
       margin-top: 6px;
+      flex-wrap: wrap;
     }
-
     .modal-actions-between {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-top: 6px;
+      flex-wrap: wrap;
     }
 
     .btn {
-      padding: 10px 16px;
-      border-radius: 11px;
-      font-size: 13.5px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      transition: transform 0.1s ease;
     }
-
-    .btn-primary { background: var(--primary); color: #ffffff; }
-    .btn-secondary { background: #ffffff; color: #334155; border: 1px solid var(--border-strong); }
-    .btn-amber { background: var(--amber); color: #ffffff; }
-    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #fff; color: #334155; border: 1px solid var(--border-strong); }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
     .btn-danger-soft { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
-    .btn-slate { background: var(--slate-btn); color: #ffffff; }
-    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
+    .btn-slate { background: var(--slate-btn); color: #fff; }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
 
-    /* Action list cards inside Grace & Export popups */
     .action-card {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px;
-      border-radius: 13px;
+      padding: 13px;
+      border-radius: 12px;
       text-align: left;
       border: 1px solid var(--border);
     }
-
-    .action-card-title { font-size: 14px; font-weight: 700; }
+    .action-card-title { font-size: 13.5px; font-weight: 700; }
     .action-card-desc { font-size: 11.5px; margin-top: 2px; opacity: 0.85; }
-
     .action-amber { background: var(--amber-bg); border-color: var(--amber-border); color: #78350f; }
     .action-blue { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
     .action-emerald { background: var(--emerald-bg); border-color: var(--emerald-border); color: #064e3b; }
     .action-danger { background: var(--danger-bg); border-color: var(--danger-border); color: #7f1d1d; }
-
     .action-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 8px;
-      color: #ffffff;
-      flex-shrink: 0;
+      font-size: 11px; font-weight: 800; padding: 5px 10px;
+      border-radius: 8px; color: #fff; flex-shrink: 0;
     }
 
-    /* Color picker row */
     .color-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #f8fafc;
+      background: #fff;
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 12px;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .color-row-label { font-size: 12.5px; font-weight: 700; color: #334155; }
+    .color-pickers { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; color: #64748b; }
+    .color-pickers label { display: inline-flex; align-items: center; gap: 4px; }
+    input[type="color"] {
+      width: 30px; height: 26px; border: 1px solid rgba(15,23,42,0.18);
+      border-radius: 6px; padding: 1px; background: #fff; cursor: pointer;
     }
 
-    .color-row-label {
-      font-size: 12.5px;
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .preset-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-size: 12px;
       font-weight: 700;
       color: #334155;
+      text-align: center;
     }
+    .preset-btn:hover { border-color: var(--primary); color: var(--primary); }
 
-    .color-pickers {
+    .template-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
     }
+    .template-name { font-size: 12.5px; font-weight: 700; color: var(--text-main); }
+    .template-meta { font-size: 10.5px; color: var(--text-muted); }
 
-    .color-pickers label {
-      display: inline-flex;
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 420px) {
+      .toggle-grid { grid-template-columns: 1fr; }
+    }
+    .toggle-item {
+      display: flex;
       align-items: center;
-      gap: 4px;
-    }
-
-    input[type="color"] {
-      width: 30px;
-      height: 26px;
-      border: 1px solid rgba(15, 23, 42, 0.18);
-      border-radius: 6px;
-      padding: 1px;
-      background: #ffffff;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
       cursor: pointer;
     }
+    .toggle-item input { width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0; }
 
     .bulk-meta {
       background: #f8fafc;
@@ -779,29 +738,31 @@
       font-size: 12px;
       color: #475569;
     }
+    .radio-row { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; font-weight: 600; color: #334155; }
+    .radio-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .orig-hint { font-size: 12px; font-weight: 600; color: var(--primary); margin-top: 4px; display: none; }
 
-    .radio-row {
+    .export-summary-bar {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #1e3a8a;
+      font-weight: 600;
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    .radio-row label {
-      display: inline-flex;
-      align-items: center;
+      justify-content: space-between;
       gap: 6px;
-      cursor: pointer;
     }
 
-    .orig-hint {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--primary);
-      margin-top: 4px;
-      display: none;
+    .export-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .export-btn-grid { grid-template-columns: 1fr; }
     }
 
     /* Toast */
@@ -811,7 +772,7 @@
       left: 50%;
       transform: translateX(-50%) translateY(80px);
       background: #0f172a;
-      color: #ffffff;
+      color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
@@ -820,43 +781,118 @@
       opacity: 0;
       pointer-events: none;
       transition: transform 0.24s ease, opacity 0.24s ease;
-      z-index: 200;
-      max-width: calc(100% - 32px);
+      z-index: 300;
+      max-width: calc(100% - 28px);
       text-align: center;
     }
-    #toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* =========================================
-       8. PRINT / PDF STYLES
-       ========================================= */
+    /* =====================================================================
+       8. PRINT-ONLY CUSTOMIZABLE MULTI-COLUMN SHEET
+       ===================================================================== */
+    #printSheet { display: none; }
+
     @media print {
       * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
       html, body {
-        background: #ffffff !important;
+        background: #fff !important;
       }
-      .no-print, .modal-backdrop, #toast {
+      .app-container, .modal-backdrop, #toast {
         display: none !important;
       }
-      .app-container {
-        max-width: 100% !important;
-        padding: 0 !important;
+      #printSheet {
+        display: block !important;
+        position: relative;
+        width: 100%;
+        color: #0f172a;
+        background: #fff;
       }
-      .header-card, .stat-card, .table-card {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
+      .ps-watermark {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-32deg);
+        font-size: 56px;
+        font-weight: 800;
+        color: rgba(15, 23, 42, 0.06);
+        pointer-events: none;
+        white-space: nowrap;
+        z-index: 0;
       }
-      .header-card {
-        cursor: default !important;
+      .ps-content { position: relative; z-index: 1; }
+      .ps-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #0f172a;
+        margin-bottom: 10px;
+        text-align: center;
       }
-      .marks-table tbody tr {
-        cursor: default !important;
-        page-break-inside: avoid;
+      .ps-logo { width: 52px; height: 52px; object-fit: contain; }
+      .ps-school { font-size: 20px; font-weight: 800; }
+      .ps-meta { font-size: 12px; color: #334155; margin-top: 3px; }
+      .ps-summary {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+      .ps-sum-pill {
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 4px 10px;
+        background: #f8fafc;
+      }
+      .ps-cols {
+        display: grid;
+        gap: 10px;
+        align-items: start;
+      }
+      .ps-table {
+        width: 100%;
+        border-collapse: collapse;
+        page-break-inside: auto;
+      }
+      .ps-table th, .ps-table td {
+        border: 1px solid #94a3b8;
+        text-align: left;
+      }
+      .ps-table th {
+        background: #f1f5f9;
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 0.85em;
+      }
+      .ps-center { text-align: center !important; }
+      .ps-footer {
+        margin-top: 22px;
+        font-size: 11.5px;
+      }
+      .ps-note {
+        margin-bottom: 20px;
+        font-style: italic;
+        color: #334155;
+      }
+      .ps-sigs {
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        margin-top: 28px;
+      }
+      .ps-sig-box {
+        flex: 1;
+        border-top: 1px solid #0f172a;
+        padding-top: 5px;
+        text-align: center;
+        font-weight: 700;
       }
     }
   </style>
@@ -864,63 +900,57 @@
 <body>
   <div class="app-container">
 
-    <!-- 1. School & Assessment Header Card (Tap to Edit) -->
+    <!-- 1. School & Assessment Header Card -->
     <header id="headerCard" class="header-card" role="button" tabindex="0" aria-label="Edit School and Assessment Details">
       <div class="header-top">
         <div class="logo-box">
           <img id="headerLogoImg" alt="School Logo" />
-          <span id="headerLogoPlaceholder" class="logo-placeholder">LOGO</span>
+          <span id="headerLogoMonogram" class="logo-monogram">RE</span>
         </div>
         <div class="header-title-wrap">
           <h1 id="displaySchoolName" class="school-name">RAHMANIA ENGLISH SCHOOL</h1>
-          <div class="edit-hint no-print">Tap to edit school, test, class &amp; subject</div>
+          <div class="edit-hint">Tap to edit school logo, name, test, class &amp; subject</div>
         </div>
-        <div class="edit-icon-btn no-print" aria-hidden="true">
-          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="edit-icon-btn" aria-hidden="true">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
           </svg>
         </div>
       </div>
 
-      <!-- 3 Separate Badges for Assessment, Class, Subject -->
       <div class="meta-pills">
-        <div class="meta-pill">
-          <strong>Test:</strong>
-          <span id="displayAssessment">Unit Test 1</span>
-        </div>
-        <div class="meta-pill">
-          <strong>Class:</strong>
-          <span id="displayClass">Class 5th B</span>
-        </div>
-        <div class="meta-pill">
-          <strong>Subject:</strong>
-          <span id="displaySubject">Computer Science</span>
-        </div>
+        <div class="meta-pill"><strong>Test:</strong><span id="displayAssessment">Unit Test 1</span></div>
+        <div class="meta-pill"><strong>Class:</strong><span id="displayClass">Class 5th B</span></div>
+        <div class="meta-pill"><strong>Subject:</strong><span id="displaySubject">Computer Science</span></div>
       </div>
     </header>
 
-    <!-- 2. Compact 4-Column Summary Strip -->
+    <!-- 2. 4-Column Summary Strip -->
     <section class="summary-grid" aria-label="Result Summary">
       <div class="stat-card">
         <div class="stat-label">Total</div>
         <div id="statTotal" class="stat-value">0</div>
+        <div id="statPassPct" class="stat-sub" style="color:#475569;">0% Pass</div>
       </div>
       <div class="stat-card stat-pass">
         <div class="stat-label">Pass</div>
         <div id="statPass" class="stat-value">0</div>
+        <div class="stat-sub">&ge; <span id="statPassMark">35</span></div>
       </div>
       <div class="stat-card stat-fail">
         <div class="stat-label">Fail</div>
         <div id="statFail" class="stat-value">0</div>
+        <div class="stat-sub">&lt; <span id="statFailMark">35</span></div>
       </div>
       <div class="stat-card stat-conv">
         <div class="stat-label">Grace</div>
         <div id="statConv" class="stat-value">0</div>
+        <div class="stat-sub">Converted</div>
       </div>
     </section>
 
-    <!-- 3. Clean 5-Button Action Toolbar (Zero duplicates) -->
-    <nav class="toolbar no-print" aria-label="Main Actions">
+    <!-- 3. Compact 5-Button Action Toolbar -->
+    <nav class="toolbar" aria-label="Main Actions">
       <button type="button" id="btnOpenAdd" class="tool-btn btn-add">
         <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -932,7 +962,7 @@
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
         </svg>
-        <span>Bulk</span>
+        <span>Bulk Paste</span>
       </button>
 
       <button type="button" id="btnOpenGrace" class="tool-btn btn-grace">
@@ -954,7 +984,7 @@
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
         </svg>
-        <span>Export</span>
+        <span>Export Studio</span>
       </button>
     </nav>
 
@@ -976,46 +1006,36 @@
 
       <div class="table-footer">
         <div class="legend-group">
-          <span class="legend-item">
-            <span id="legendPassSwatch" class="swatch"></span>
-            Pass (&ge; <span id="legendPassVal">35</span>)
-          </span>
-          <span class="legend-item">
-            <span id="legendFailSwatch" class="swatch"></span>
-            Fail (&lt; <span id="legendFailVal">35</span>)
-          </span>
-          <span class="legend-item">
-            <span id="legendConvSwatch" class="swatch"></span>
-            Grace
-          </span>
+          <span class="legend-item"><span id="legendPassSwatch" class="swatch"></span>Pass (&ge; <span id="legendPassVal">35</span>)</span>
+          <span class="legend-item"><span id="legendFailSwatch" class="swatch"></span>Fail (&lt; <span id="legendFailVal">35</span>)</span>
+          <span class="legend-item"><span id="legendConvSwatch" class="swatch"></span>Grace</span>
         </div>
-        <span class="tap-tip no-print">Tap any student row to edit</span>
+        <span class="tap-tip">Tap any student row to edit</span>
       </div>
     </section>
 
   </div>
 
-  <!-- Toast Message -->
+  <!-- Hidden Print-Only Sheet -->
+  <div id="printSheet" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- =========================================================
-       DEDICATED POPUPS / MODALS
-       ========================================================= -->
-
-  <!-- Modal 1: School & Assessment Details -->
+  <!-- =====================================================================
+       MODAL 1: School & Assessment Details
+       ===================================================================== -->
   <div id="modalDetails" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
     <div class="modal-sheet">
       <div class="modal-header">
         <h2 id="detailsTitle" class="modal-title">School &amp; Assessment Details</h2>
         <button type="button" class="close-btn" data-close="modalDetails" aria-label="Close">✕</button>
       </div>
-
       <div class="form-stack">
-        <!-- Logo Uploader -->
         <div class="logo-upload-box">
           <div class="logo-preview-lg">
             <img id="modalLogoPreview" alt="Logo Preview" />
-            <span id="modalLogoFallback" class="logo-placeholder">NO LOGO</span>
+            <span id="modalLogoFallback" class="logo-monogram" style="font-size:11px; color:#64748b;">NO LOGO</span>
           </div>
           <div style="display:flex; flex-direction:column; gap:6px;">
             <input type="file" id="logoInput" accept="image/*" style="display:none;" />
@@ -1023,17 +1043,14 @@
             <button type="button" id="btnRemoveLogo" class="btn btn-danger-soft btn-sm" style="display:none;">Remove Logo</button>
           </div>
         </div>
-
         <div>
           <label for="inputSchoolName" class="field-label">School Name</label>
           <input type="text" id="inputSchoolName" class="text-input" placeholder="e.g., Rahmania English School" />
         </div>
-
         <div>
           <label for="inputAssessment" class="field-label">Assessment / Test Name</label>
-          <input type="text" id="inputAssessment" class="text-input" placeholder="e.g., Unit Test 1 / Mid-Term Exam" />
+          <input type="text" id="inputAssessment" class="text-input" placeholder="e.g., Unit Test 1" />
         </div>
-
         <div class="form-row-2">
           <div>
             <label for="inputClass" class="field-label">Class / Section</label>
@@ -1044,7 +1061,6 @@
             <input type="text" id="inputSubject" class="text-input" placeholder="e.g., Computer Science" />
           </div>
         </div>
-
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" data-close="modalDetails">Cancel</button>
           <button type="button" id="btnSaveDetails" class="btn btn-primary">Save Details</button>
@@ -1053,61 +1069,61 @@
     </div>
   </div>
 
-  <!-- Modal 2: Add Student -->
-  <div id="modalAdd" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <!-- =====================================================================
+       MODAL 2: Add / Edit Student
+       ===================================================================== -->
+  <div id="modalStudent" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 id="addTitle" class="modal-title">Add Student</h2>
-        <button type="button" class="close-btn" data-close="modalAdd" aria-label="Close">✕</button>
+        <h2 id="studentModalTitle" class="modal-title">Add Student</h2>
+        <button type="button" class="close-btn" data-close="modalStudent" aria-label="Close">✕</button>
       </div>
+      <form id="formStudent" class="form-stack">
+        <div>
+          <label for="stName" class="field-label">Student Name</label>
+          <input type="text" id="stName" class="text-input" placeholder="e.g., Ayaan Khan" required />
+        </div>
+        <div>
+          <label for="stMarks" class="field-label">Marks (0 – <span id="stMaxHint">100</span>)</label>
+          <input type="number" id="stMarks" class="text-input" min="0" step="1" placeholder="e.g., 45" required />
+          <p id="stOrigHint" class="orig-hint"></p>
+        </div>
+        <button type="button" id="btnStConvertGrace" class="btn btn-amber" style="width:100%; display:none;">Convert to Passing Marks (Grace)</button>
+        <button type="button" id="btnStRestoreOrig" class="btn btn-secondary" style="width:100%; color:#1e40af; border-color:#bfdbfe; background:#eff6ff; display:none;">Restore Original Marks</button>
 
-      <form id="formAdd" class="form-stack">
-        <div>
-          <label for="addName" class="field-label">Student Name</label>
-          <input type="text" id="addName" class="text-input" placeholder="e.g., Ayaan Khan" required />
-        </div>
-        <div>
-          <label for="addMarks" class="field-label">Marks (0 – <span id="addMaxHint">100</span>)</label>
-          <input type="number" id="addMarks" class="text-input" min="0" step="1" placeholder="e.g., 45" required />
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" data-close="modalAdd">Cancel</button>
-          <button type="submit" class="btn btn-primary">Add Student</button>
+        <div class="modal-actions-between" style="padding-top:8px; border-top:1px solid #f1f5f9;">
+          <button type="button" id="btnStDelete" class="btn btn-danger-soft" style="display:none;">Delete</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" class="btn btn-secondary" data-close="modalStudent">Cancel</button>
+            <button type="submit" id="btnStSave" class="btn btn-primary">Save</button>
+          </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal 3: Bulk Paste -->
+  <!-- =====================================================================
+       MODAL 3: Bulk Paste
+       ===================================================================== -->
   <div id="modalBulk" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bulkTitle">
     <div class="modal-sheet">
       <div class="modal-header">
         <h2 id="bulkTitle" class="modal-title">Bulk Paste Students</h2>
         <button type="button" class="close-btn" data-close="modalBulk" aria-label="Close">✕</button>
       </div>
-
       <div class="form-stack">
         <p style="font-size:12.5px; color:#64748b; line-height:1.45;">
-          Paste from Excel / Google Sheets (<strong>Tab-separated</strong>), CSV (<strong>Name, Marks</strong>), or names only. Header lines are skipped automatically.
+          Paste from Excel / Google Sheets (<strong>Tab-separated</strong>), CSV (<strong>Name, Marks</strong>), or names only. Empty lines and headers are skipped automatically.
         </p>
-
-        <textarea
-          id="bulkTextarea"
-          class="textarea-input"
-          rows="6"
-          placeholder="Ayaan Khan&#9;78&#10;Fatima Noor, 28&#10;Zaid Ahmed, 64&#10;Ayesha Siddiqui"
-        ></textarea>
-
+        <textarea id="bulkTextarea" class="textarea-input" rows="6" placeholder="Ayaan Khan&#9;78&#10;Fatima Noor, 28&#10;Zaid Ahmed, 64&#10;Ayesha Siddiqui"></textarea>
         <div class="radio-row">
           <label><input type="radio" name="bulkMode" value="append" checked /> Append to list</label>
           <label><input type="radio" name="bulkMode" value="replace" /> Replace entire list</label>
         </div>
-
         <div class="bulk-meta">
           <span>Detected students: <strong id="bulkCount" style="color:#2563eb;">0</strong></span>
           <span id="bulkClampNote" style="color:#d97706; font-weight:700;"></span>
         </div>
-
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" data-close="modalBulk">Cancel</button>
           <button type="button" id="btnImportBulk" class="btn btn-primary">Import</button>
@@ -1116,18 +1132,19 @@
     </div>
   </div>
 
-  <!-- Modal 4: Grace & Actions -->
+  <!-- =====================================================================
+       MODAL 4: Grace & Data Actions
+       ===================================================================== -->
   <div id="modalGrace" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="graceTitle">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 id="graceTitle" class="modal-title">Grace &amp; Actions</h2>
+        <h2 id="graceTitle" class="modal-title">Grace &amp; Data Actions</h2>
         <button type="button" class="close-btn" data-close="modalGrace" aria-label="Close">✕</button>
       </div>
-
       <div class="form-stack">
         <button type="button" id="btnConvertAll" class="action-card action-amber">
           <div>
-            <div class="action-card-title">Convert All Failed to Pass</div>
+            <div class="action-card-title">Convert All Failed to Passing Marks</div>
             <div id="graceFailDesc" class="action-card-desc">0 failed student(s) ready</div>
           </div>
           <span class="action-badge" style="background:#d97706;">Apply</span>
@@ -1141,10 +1158,16 @@
           <span class="action-badge" style="background:#2563eb;">Undo</span>
         </button>
 
+        <div class="form-row-2">
+          <button type="button" id="btnBackupJson" class="btn btn-secondary">Backup Data (JSON)</button>
+          <button type="button" id="btnRestoreJson" class="btn btn-secondary">Restore Backup (JSON)</button>
+          <input type="file" id="jsonFileInput" accept="application/json,.json" style="display:none;" />
+        </div>
+
         <button type="button" id="btnClearAll" class="action-card action-danger">
           <div>
-            <div class="action-card-title">Clear All Data</div>
-            <div class="action-card-desc">Remove all student records permanently</div>
+            <div class="action-card-title">Clear All Students</div>
+            <div class="action-card-desc">Delete all student rows permanently</div>
           </div>
           <span class="action-badge" style="background:#dc2626;">Clear</span>
         </button>
@@ -1152,128 +1175,215 @@
     </div>
   </div>
 
-  <!-- Modal 5: Settings & Colors -->
+  <!-- =====================================================================
+       MODAL 5: Settings, Colors & Templates
+       ===================================================================== -->
   <div id="modalSettings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <div class="modal-sheet">
+    <div class="modal-sheet wide">
       <div class="modal-header">
-        <h2 id="settingsTitle" class="modal-title">Marks &amp; Color Settings</h2>
+        <h2 id="settingsTitle" class="modal-title">Settings, Colors &amp; Templates</h2>
         <button type="button" class="close-btn" data-close="modalSettings" aria-label="Close">✕</button>
       </div>
-
       <div class="form-stack">
-        <div class="form-row-2">
-          <div>
-            <label for="inputPassing" class="field-label">Passing Marks</label>
-            <input type="number" id="inputPassing" class="text-input" min="0" />
-          </div>
-          <div>
-            <label for="inputMax" class="field-label">Max Marks</label>
-            <input type="number" id="inputMax" class="text-input" min="1" />
-          </div>
-        </div>
-
-        <div class="color-row">
-          <span class="color-row-label">Pass</span>
-          <div class="color-pickers">
-            <label>BG <input type="color" id="pickPassBg" /></label>
-            <label>Text <input type="color" id="pickPassText" /></label>
+        <!-- Marks -->
+        <div class="section-box">
+          <div class="section-title">Marks Thresholds</div>
+          <div class="form-row-2">
+            <div>
+              <label for="inputPassing" class="field-label">Passing Marks</label>
+              <input type="number" id="inputPassing" class="text-input" min="0" />
+            </div>
+            <div>
+              <label for="inputMax" class="field-label">Max Marks</label>
+              <input type="number" id="inputMax" class="text-input" min="1" />
+            </div>
           </div>
         </div>
 
-        <div class="color-row">
-          <span class="color-row-label">Fail</span>
-          <div class="color-pickers">
-            <label>BG <input type="color" id="pickFailBg" /></label>
-            <label>Text <input type="color" id="pickFailText" /></label>
+        <!-- Colors -->
+        <div class="section-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="section-title">Status Colors</span>
+            <button type="button" id="btnResetColors" style="font-size:11.5px; font-weight:700; color:#2563eb;">Reset Defaults</button>
+          </div>
+          <div class="color-row">
+            <span class="color-row-label">Pass</span>
+            <div class="color-pickers">
+              <label>BG <input type="color" id="pickPassBg" /></label>
+              <label>Text <input type="color" id="pickPassText" /></label>
+            </div>
+          </div>
+          <div class="color-row">
+            <span class="color-row-label">Fail</span>
+            <div class="color-pickers">
+              <label>BG <input type="color" id="pickFailBg" /></label>
+              <label>Text <input type="color" id="pickFailText" /></label>
+            </div>
+          </div>
+          <div class="color-row">
+            <span class="color-row-label">Grace / Converted</span>
+            <div class="color-pickers">
+              <label>BG <input type="color" id="pickConvBg" /></label>
+              <label>Text <input type="color" id="pickConvText" /></label>
+            </div>
           </div>
         </div>
 
-        <div class="color-row">
-          <span class="color-row-label">Grace / Converted</span>
-          <div class="color-pickers">
-            <label>BG <input type="color" id="pickConvBg" /></label>
-            <label>Text <input type="color" id="pickConvText" /></label>
+        <!-- Built-in Presets -->
+        <div class="section-box">
+          <div class="section-title">Built-in Presets</div>
+          <div class="preset-grid">
+            <button type="button" class="preset-btn" data-preset="standard">Standard A4</button>
+            <button type="button" class="preset-btn" data-preset="compact2">Compact 2-Column</button>
+            <button type="button" class="preset-btn" data-preset="official">Official Report</button>
+            <button type="button" class="preset-btn" data-preset="plainbw">Plain B&amp;W</button>
           </div>
         </div>
 
-        <div class="modal-actions-between">
-          <button type="button" id="btnResetColors" style="font-size:12px; font-weight:700; color:#64748b; text-decoration:underline;">Reset Colors</button>
+        <!-- Saved Templates -->
+        <div class="section-box">
+          <div class="section-title">Saved Templates</div>
           <div style="display:flex; gap:8px;">
-            <button type="button" class="btn btn-secondary" data-close="modalSettings">Cancel</button>
-            <button type="button" id="btnSaveSettings" class="btn btn-slate">Save</button>
+            <input type="text" id="inputTemplateName" class="text-input" placeholder="e.g., Class 5th Unit Test" />
+            <button type="button" id="btnSaveTemplate" class="btn btn-primary" style="flex-shrink:0;">Save</button>
           </div>
+          <div id="templateList" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="modalSettings">Cancel</button>
+          <button type="button" id="btnSaveSettings" class="btn btn-slate">Save Settings</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal 6: Export & Print -->
+  <!-- =====================================================================
+       MODAL 6: Customizable Export Studio (PDF, PNG Image & CSV)
+       ===================================================================== -->
   <div id="modalExport" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
-    <div class="modal-sheet">
+    <div class="modal-sheet wide">
       <div class="modal-header">
-        <h2 id="exportTitle" class="modal-title">Export &amp; Print</h2>
+        <h2 id="exportTitle" class="modal-title">Export Studio — PDF, Image &amp; CSV</h2>
         <button type="button" class="close-btn" data-close="modalExport" aria-label="Close">✕</button>
       </div>
-
       <div class="form-stack">
-        <button type="button" id="btnPrintPdf" class="action-card action-blue">
-          <div>
-            <div class="action-card-title">Print / Save PDF</div>
-            <div class="action-card-desc">Clean report with logo, details &amp; exact colors</div>
-          </div>
-          <span class="action-badge" style="background:#2563eb;">PDF</span>
-        </button>
+        <div id="exportSummaryBar" class="export-summary-bar"></div>
 
-        <button type="button" id="btnExportCsv" class="action-card action-emerald">
-          <div>
-            <div class="action-card-title">Export CSV (Excel)</div>
-            <div class="action-card-desc">Includes marks, original marks &amp; status</div>
+        <!-- Page Setup -->
+        <div class="section-box">
+          <div class="section-title">Page &amp; Layout Setup</div>
+          <div class="form-row-3">
+            <div>
+              <label for="expPaper" class="field-label">Paper Size</label>
+              <select id="expPaper" class="select-input">
+                <option value="A4">A4</option>
+                <option value="A3">A3</option>
+                <option value="Letter">Letter</option>
+                <option value="Legal">Legal</option>
+                <option value="A5">A5</option>
+              </select>
+            </div>
+            <div>
+              <label for="expOrient" class="field-label">Orientation</label>
+              <select id="expOrient" class="select-input">
+                <option value="portrait">Portrait</option>
+                <option value="landscape">Landscape</option>
+              </select>
+            </div>
+            <div>
+              <label for="expCols" class="field-label">Columns</label>
+              <select id="expCols" class="select-input">
+                <option value="1">1 Column</option>
+                <option value="2">2 Columns</option>
+                <option value="3">3 Columns</option>
+              </select>
+            </div>
           </div>
-          <span class="action-badge" style="background:#059669;">CSV</span>
-        </button>
+
+          <div class="form-row-3">
+            <div class="slider-row">
+              <div class="slider-head"><span>Font Size</span><span id="lblFontSize">13px</span></div>
+              <input type="range" id="expFontSize" min="9" max="18" value="13" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Row Padding</span><span id="lblRowPad">7px</span></div>
+              <input type="range" id="expRowPad" min="3" max="14" value="7" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Margin</span><span id="lblMargin">12mm</span></div>
+              <input type="range" id="expMargin" min="5" max="24" value="12" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Sort -->
+        <div class="section-box">
+          <div class="section-title">Data Filter, Sort &amp; Watermark</div>
+          <div class="form-row-2">
+            <div>
+              <label for="expFilter" class="field-label">Filter Students</label>
+              <select id="expFilter" class="select-input">
+                <option value="all">All Students</option>
+                <option value="pass">Passed Only</option>
+                <option value="fail">Failed Only</option>
+                <option value="grace">Grace-Converted Only</option>
+              </select>
+            </div>
+            <div>
+              <label for="expSort" class="field-label">Sort Order</label>
+              <select id="expSort" class="select-input">
+                <option value="sr">Sr. No. / Roll No.</option>
+                <option value="name">Alphabetical (A–Z)</option>
+                <option value="marksDesc">Highest to Lowest Marks</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label for="expWatermark" class="field-label">Watermark (optional)</label>
+              <input type="text" id="expWatermark" class="text-input" placeholder="e.g., DRAFT or School Name" />
+            </div>
+            <div>
+              <label for="expFooterNote" class="field-label">Footer Note / Remarks</label>
+              <input type="text" id="expFooterNote" class="text-input" placeholder="e.g., Grace marks awarded per rules." />
+            </div>
+          </div>
+        </div>
+
+        <!-- Show / Hide Toggles -->
+        <div class="section-box">
+          <div class="section-title">Show / Hide Elements</div>
+          <div class="toggle-grid">
+            <label class="toggle-item"><input type="checkbox" id="tgLogo" /> School Logo</label>
+            <label class="toggle-item"><input type="checkbox" id="tgSchoolName" /> School Name</label>
+            <label class="toggle-item"><input type="checkbox" id="tgAssessment" /> Test / Assessment Name</label>
+            <label class="toggle-item"><input type="checkbox" id="tgClass" /> Class / Section</label>
+            <label class="toggle-item"><input type="checkbox" id="tgSubject" /> Subject</label>
+            <label class="toggle-item"><input type="checkbox" id="tgDate" /> Print Date &amp; Time</label>
+            <label class="toggle-item"><input type="checkbox" id="tgSummary" /> Summary Strip</label>
+            <label class="toggle-item"><input type="checkbox" id="tgPassPct" /> Pass Percentage (%)</label>
+            <label class="toggle-item"><input type="checkbox" id="tgSr" /> Sr. No. Column</label>
+            <label class="toggle-item"><input type="checkbox" id="tgOrigBadge" /> Original Marks (Orig: X)</label>
+            <label class="toggle-item"><input type="checkbox" id="tgColors" /> Color Highlighting</label>
+            <label class="toggle-item"><input type="checkbox" id="tgTeacherSig" /> Class Teacher Signature</label>
+            <label class="toggle-item"><input type="checkbox" id="tgPrincipalSig" /> Principal Signature</label>
+          </div>
+        </div>
+
+        <!-- Export Buttons -->
+        <div class="export-btn-grid">
+          <button type="button" id="btnPrintPdf" class="btn btn-primary">Print / Save PDF</button>
+          <button type="button" id="btnDownloadPng" class="btn btn-amber">Download PNG Image</button>
+          <button type="button" id="btnExportCsv" class="btn btn-emerald">Export CSV (Excel)</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal 7: Edit Student -->
-  <div id="modalEdit" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editTitle">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h2 id="editTitle" class="modal-title">Edit Student</h2>
-        <button type="button" class="close-btn" data-close="modalEdit" aria-label="Close">✕</button>
-      </div>
-
-      <div class="form-stack">
-        <div>
-          <label for="editName" class="field-label">Student Name</label>
-          <input type="text" id="editName" class="text-input" />
-        </div>
-
-        <div>
-          <label for="editMarks" class="field-label">Marks (0 – <span id="editMaxHint">100</span>)</label>
-          <input type="number" id="editMarks" class="text-input" min="0" />
-          <p id="editOrigHint" class="orig-hint"></p>
-        </div>
-
-        <button type="button" id="btnEditConvertGrace" class="btn btn-amber" style="width:100%; display:none;">
-          Convert to Pass (Grace)
-        </button>
-        <button type="button" id="btnEditRestoreOrig" class="btn btn-secondary" style="width:100%; color:#1e40af; border-color:#bfdbfe; background:#eff6ff; display:none;">
-          Restore Original Marks
-        </button>
-
-        <div class="modal-actions-between" style="padding-top:8px; border-top:1px solid #f1f5f9;">
-          <button type="button" id="btnEditDelete" class="btn btn-danger-soft">Delete</button>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn btn-secondary" data-close="modalEdit">Cancel</button>
-            <button type="button" id="btnEditSave" class="btn btn-primary">Save</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 8: Custom Confirm Dialog -->
+  <!-- =====================================================================
+       MODAL 7: Custom Confirm Dialog
+       ===================================================================== -->
   <div id="modalConfirm" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <div class="modal-sheet" style="max-width:360px;">
       <div class="modal-header" style="margin-bottom:8px;">
@@ -1289,10 +1399,10 @@
   </div>
 
   <script>
-    /* =======================================================
-       Student Marks & Grace Manager — Zero-Dependency App
-       ======================================================= */
-    const STORAGE_KEY = "smgm_v3_offline";
+    /* =====================================================================
+       Student Marks & Grace Manager — Pro Result Designer (Offline JS)
+       ===================================================================== */
+    const STORAGE_KEY = "smgm_pro_v4";
 
     const DEFAULT_COLORS = {
       passBg: "#dcfce7",
@@ -1303,12 +1413,39 @@
       convText: "#1e40af"
     };
 
-    const STARTER_STUDENTS = [
-      { id: "s1", name: "Ayaan Khan", marks: 82, originalMarks: 82, isConverted: false },
+    const DEFAULT_LAYOUT = {
+      paperSize: "A4",
+      orientation: "portrait",
+      columns: 1,
+      fontSize: 13,
+      rowPadding: 7,
+      margin: 12,
+      filter: "all",
+      sort: "sr",
+      watermark: "",
+      footerNote: "",
+      showLogo: true,
+      showSchoolName: true,
+      showAssessment: true,
+      showClass: true,
+      showSubject: true,
+      showDate: true,
+      showSummary: true,
+      showPassPct: true,
+      showSr: true,
+      showOrigBadge: true,
+      colorHighlight: true,
+      showTeacherSig: true,
+      showPrincipalSig: true
+    };
+
+    const SAMPLE_STUDENTS = [
+      { id: "s1", name: "Ayaan Khan", marks: 84, originalMarks: 84, isConverted: false },
       { id: "s2", name: "Fatima Noor", marks: 29, originalMarks: 29, isConverted: false },
       { id: "s3", name: "Zaid Ahmed", marks: 35, originalMarks: 28, isConverted: true },
-      { id: "s4", name: "Ayesha Siddiqui", marks: 64, originalMarks: 64, isConverted: false },
-      { id: "s5", name: "Rehan Shaikh", marks: 22, originalMarks: 22, isConverted: false }
+      { id: "s4", name: "Ayesha Siddiqui", marks: 68, originalMarks: 68, isConverted: false },
+      { id: "s5", name: "Rehan Shaikh", marks: 22, originalMarks: 22, isConverted: false },
+      { id: "s6", name: "Maryam Fatima", marks: 91, originalMarks: 91, isConverted: false }
     ];
 
     let state = {
@@ -1320,7 +1457,9 @@
       passingMarks: 35,
       maxMarks: 100,
       colors: { ...DEFAULT_COLORS },
-      students: []
+      layout: { ...DEFAULT_LAYOUT },
+      students: [],
+      templates: []
     };
 
     let editingId = null;
@@ -1330,7 +1469,13 @@
     const $ = (id) => document.getElementById(id);
 
     function uid() {
-      return "st_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+      return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
     }
 
     function toast(msg) {
@@ -1338,16 +1483,11 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove("show"), 2500);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function openModal(id) {
-      $(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      $(id).classList.remove("open");
-    }
+    function openModal(id) { $(id).classList.add("open"); }
+    function closeModal(id) { $(id).classList.remove("open"); }
 
     function askConfirm(title, message, onYes) {
       $("confirmTitle").textContent = title;
@@ -1359,8 +1499,8 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        toast("Storage full! Remove large logo image.");
+      } catch (e) {
+        toast("Storage full! Try removing a large logo.");
       }
     }
 
@@ -1368,29 +1508,71 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
+          const p = JSON.parse(raw);
           state = {
             ...state,
-            ...parsed,
-            colors: { ...DEFAULT_COLORS, ...(parsed.colors || {}) },
-            students: Array.isArray(parsed.students) ? parsed.students : []
+            ...p,
+            colors: { ...DEFAULT_COLORS, ...(p.colors || {}) },
+            layout: { ...DEFAULT_LAYOUT, ...(p.layout || {}) },
+            students: Array.isArray(p.students) ? p.students : [],
+            templates: Array.isArray(p.templates) ? p.templates : []
           };
         } else {
-          state.students = STARTER_STUDENTS.map((s) => ({ ...s }));
+          state.students = SAMPLE_STUDENTS.map((s) => ({ ...s }));
         }
-      } catch (err) {
-        state.students = STARTER_STUDENTS.map((s) => ({ ...s }));
+      } catch (e) {
+        state.students = SAMPLE_STUDENTS.map((s) => ({ ...s }));
       }
     }
 
+    function getMonogram(name) {
+      const parts = String(name || "S").trim().split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return (parts[0] || "S").slice(0, 2).toUpperCase();
+    }
+
+    function getStatus(student) {
+      if (student.isConverted) return "grace";
+      return Number(student.marks) < Number(state.passingMarks) ? "fail" : "pass";
+    }
+
+    function getStats(list = state.students) {
+      let pass = 0, fail = 0, grace = 0;
+      list.forEach((s) => {
+        const st = getStatus(s);
+        if (st === "grace") grace++;
+        else if (st === "fail") fail++;
+        else pass++;
+      });
+      const total = list.length;
+      const pct = total > 0 ? Math.round(((pass + grace) / total) * 100) : 0;
+      return { total, pass, fail, grace, pct };
+    }
+
+    function getProcessedStudents() {
+      const l = state.layout;
+      let list = state.students.map((s, idx) => ({ ...s, _sr: idx + 1 }));
+
+      if (l.filter === "pass") list = list.filter((s) => getStatus(s) === "pass");
+      else if (l.filter === "fail") list = list.filter((s) => getStatus(s) === "fail");
+      else if (l.filter === "grace") list = list.filter((s) => getStatus(s) === "grace");
+
+      if (l.sort === "name") {
+        list.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (l.sort === "marksDesc") {
+        list.sort((a, b) => Number(b.marks) - Number(a.marks));
+      }
+      return list;
+    }
+
     function applyColors() {
-      const root = document.documentElement.style;
-      root.setProperty("--pass-bg", state.colors.passBg);
-      root.setProperty("--pass-text", state.colors.passText);
-      root.setProperty("--fail-bg", state.colors.failBg);
-      root.setProperty("--fail-text", state.colors.failText);
-      root.setProperty("--conv-bg", state.colors.convBg);
-      root.setProperty("--conv-text", state.colors.convText);
+      const r = document.documentElement.style;
+      r.setProperty("--pass-bg", state.colors.passBg);
+      r.setProperty("--pass-text", state.colors.passText);
+      r.setProperty("--fail-bg", state.colors.failBg);
+      r.setProperty("--fail-text", state.colors.failText);
+      r.setProperty("--conv-bg", state.colors.convBg);
+      r.setProperty("--conv-text", state.colors.convText);
 
       $("legendPassSwatch").style.backgroundColor = state.colors.passBg;
       $("legendFailSwatch").style.backgroundColor = state.colors.failBg;
@@ -1400,7 +1582,6 @@
     function render() {
       applyColors();
 
-      // Header Details
       $("displaySchoolName").textContent = state.schoolName || "School Name";
       $("displayAssessment").textContent = state.assessmentName || "—";
       $("displayClass").textContent = state.className || "—";
@@ -1409,52 +1590,37 @@
       if (state.logoDataUrl) {
         $("headerLogoImg").src = state.logoDataUrl;
         $("headerLogoImg").style.display = "block";
-        $("headerLogoPlaceholder").style.display = "none";
+        $("headerLogoMonogram").style.display = "none";
       } else {
         $("headerLogoImg").src = "";
         $("headerLogoImg").style.display = "none";
-        $("headerLogoPlaceholder").style.display = "block";
+        $("headerLogoMonogram").textContent = getMonogram(state.schoolName);
+        $("headerLogoMonogram").style.display = "block";
       }
 
       $("tableMaxLabel").textContent = state.maxMarks;
       $("legendPassVal").textContent = state.passingMarks;
       $("legendFailVal").textContent = state.passingMarks;
+      $("statPassMark").textContent = state.passingMarks;
+      $("statFailMark").textContent = state.passingMarks;
 
-      // Table Body
       const tbody = $("marksTableBody");
       tbody.innerHTML = "";
-
-      let passCount = 0;
-      let failCount = 0;
-      let convCount = 0;
 
       if (state.students.length === 0) {
         const tr = document.createElement("tr");
         const td = document.createElement("td");
         td.colSpan = 3;
         td.className = "empty-state";
-        td.innerHTML = "No students yet. Tap <strong>+ Add</strong> or <strong>Bulk</strong> to begin.";
+        td.innerHTML = 'No students yet. Tap <strong>+ Add</strong> or <strong>Bulk Paste</strong> to begin.';
         tr.appendChild(td);
         tbody.appendChild(tr);
       } else {
         state.students.forEach((student, idx) => {
-          const isConv = Boolean(student.isConverted);
-          const isFail = !isConv && Number(student.marks) < Number(state.passingMarks);
-
-          let rowClass = "row-pass";
-          if (isConv) {
-            rowClass = "row-conv";
-            convCount++;
-          } else if (isFail) {
-            rowClass = "row-fail";
-            failCount++;
-          } else {
-            passCount++;
-          }
-
+          const st = getStatus(student);
           const tr = document.createElement("tr");
-          tr.className = rowClass;
-          tr.addEventListener("click", () => openEditModal(student.id));
+          tr.className = st === "grace" ? "row-conv" : st === "fail" ? "row-fail" : "row-pass";
+          tr.addEventListener("click", () => openStudentModal(student.id));
 
           const tdSr = document.createElement("td");
           tdSr.className = "col-sr cell-sr";
@@ -1469,13 +1635,12 @@
 
           const pill = document.createElement("span");
           pill.className = "mark-pill";
-
           const num = document.createElement("span");
           num.className = "mark-num";
           num.textContent = student.marks;
           pill.appendChild(num);
 
-          if (isConv) {
+          if (st === "grace") {
             const orig = document.createElement("span");
             orig.className = "mark-orig";
             orig.textContent = `(Orig: ${student.originalMarks})`;
@@ -1488,15 +1653,15 @@
         });
       }
 
-      // Summary Strip
-      $("statTotal").textContent = state.students.length;
-      $("statPass").textContent = passCount;
-      $("statFail").textContent = failCount;
-      $("statConv").textContent = convCount;
+      const stats = getStats();
+      $("statTotal").textContent = stats.total;
+      $("statPass").textContent = stats.pass;
+      $("statFail").textContent = stats.fail;
+      $("statConv").textContent = stats.grace;
+      $("statPassPct").textContent = `${stats.pct}% Pass`;
 
-      // Grace Modal live descriptions
-      $("graceFailDesc").textContent = `${failCount} failed student(s) will become ${state.passingMarks}`;
-      $("graceConvDesc").textContent = `${convCount} grace student(s) can be restored`;
+      $("graceFailDesc").textContent = `${stats.fail} failed student(s) will become ${state.passingMarks}`;
+      $("graceConvDesc").textContent = `${stats.grace} grace student(s) can be restored`;
     }
 
     /* ---------- Global Modal Close ---------- */
@@ -1509,7 +1674,7 @@
       });
     });
 
-    /* ---------- 1. School & Assessment Details ---------- */
+    /* ---------- 1. School & Assessment Modal ---------- */
     function updateLogoPreview(url) {
       if (url) {
         $("modalLogoPreview").src = url;
@@ -1559,43 +1724,121 @@
       saveState();
       render();
       closeModal("modalDetails");
-      toast("Details saved");
+      toast("School & assessment details saved");
     });
 
-    /* ---------- 2. Add Student ---------- */
-    $("btnOpenAdd").addEventListener("click", () => {
-      $("addName").value = "";
-      $("addMarks").value = "";
-      $("addMarks").max = String(state.maxMarks);
-      $("addMaxHint").textContent = state.maxMarks;
-      openModal("modalAdd");
-      setTimeout(() => $("addName").focus(), 80);
-    });
+    /* ---------- 2. Add / Edit Student Modal ---------- */
+    function openStudentModal(id = null) {
+      editingId = id;
+      $("stMarks").max = String(state.maxMarks);
+      $("stMaxHint").textContent = state.maxMarks;
 
-    $("formAdd").addEventListener("submit", (e) => {
+      if (!id) {
+        $("studentModalTitle").textContent = "Add Student";
+        $("stName").value = "";
+        $("stMarks").value = "";
+        $("stOrigHint").style.display = "none";
+        $("btnStConvertGrace").style.display = "none";
+        $("btnStRestoreOrig").style.display = "none";
+        $("btnStDelete").style.display = "none";
+      } else {
+        const s = state.students.find((x) => x.id === id);
+        if (!s) return;
+        $("studentModalTitle").textContent = "Edit Student";
+        $("stName").value = s.name;
+        $("stMarks").value = s.marks;
+        $("btnStDelete").style.display = "inline-flex";
+
+        const st = getStatus(s);
+        if (st === "grace") {
+          $("stOrigHint").textContent = `Original marks before grace: ${s.originalMarks}`;
+          $("stOrigHint").style.display = "block";
+          $("btnStRestoreOrig").style.display = "inline-flex";
+          $("btnStConvertGrace").style.display = "none";
+        } else if (st === "fail") {
+          $("stOrigHint").style.display = "none";
+          $("btnStConvertGrace").style.display = "inline-flex";
+          $("btnStRestoreOrig").style.display = "none";
+        } else {
+          $("stOrigHint").style.display = "none";
+          $("btnStConvertGrace").style.display = "none";
+          $("btnStRestoreOrig").style.display = "none";
+        }
+      }
+
+      openModal("modalStudent");
+      setTimeout(() => $("stName").focus(), 70);
+    }
+
+    $("btnOpenAdd").addEventListener("click", () => openStudentModal(null));
+
+    $("formStudent").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = $("addName").value.trim();
-      let marks = Number($("addMarks").value);
+      const name = $("stName").value.trim();
+      let marks = Number($("stMarks").value);
       if (!name) return;
       if (Number.isNaN(marks) || marks < 0) marks = 0;
       if (marks > state.maxMarks) {
         marks = state.maxMarks;
         toast(`Marks clamped to max (${state.maxMarks})`);
       }
-      state.students.push({
-        id: uid(),
-        name,
-        marks,
-        originalMarks: marks,
-        isConverted: false
-      });
+
+      if (!editingId) {
+        state.students.push({ id: uid(), name, marks, originalMarks: marks, isConverted: false });
+        toast("Student added");
+      } else {
+        const s = state.students.find((x) => x.id === editingId);
+        if (!s) return;
+        s.name = name;
+        if (marks !== Number(s.marks)) {
+          s.marks = marks;
+          s.originalMarks = marks;
+          s.isConverted = false;
+        }
+        toast("Student updated");
+      }
+
       saveState();
       render();
-      closeModal("modalAdd");
-      toast("Student added");
+      closeModal("modalStudent");
     });
 
-    /* ---------- 3. Bulk Paste ---------- */
+    $("btnStConvertGrace").addEventListener("click", () => {
+      const s = state.students.find((x) => x.id === editingId);
+      if (!s) return;
+      s.originalMarks = s.marks;
+      s.marks = state.passingMarks;
+      s.isConverted = true;
+      saveState();
+      render();
+      closeModal("modalStudent");
+      toast(`${s.name} converted to pass`);
+    });
+
+    $("btnStRestoreOrig").addEventListener("click", () => {
+      const s = state.students.find((x) => x.id === editingId);
+      if (!s) return;
+      s.marks = s.originalMarks;
+      s.isConverted = false;
+      saveState();
+      render();
+      closeModal("modalStudent");
+      toast("Original marks restored");
+    });
+
+    $("btnStDelete").addEventListener("click", () => {
+      const s = state.students.find((x) => x.id === editingId);
+      if (!s) return;
+      closeModal("modalStudent");
+      askConfirm("Delete Student", `Remove "${s.name}" from the list?`, () => {
+        state.students = state.students.filter((x) => x.id !== s.id);
+        saveState();
+        render();
+        toast("Student deleted");
+      });
+    });
+
+    /* ---------- 3. Bulk Paste Modal ---------- */
     function parseBulk(text) {
       const lines = text.split(/\r?\n/);
       const rows = [];
@@ -1604,52 +1847,26 @@
       lines.forEach((rawLine, idx) => {
         const line = rawLine.trim();
         if (!line) return;
-
-        // Skip common header row on first line
         if (idx === 0 && /^(sr\.?\s*no\.?|roll|student\s*name|name)[\s,\t]+(marks?|score|total)/i.test(line)) {
           return;
         }
-
-        let name = "";
-        let marks = 0;
-
+        let name = "", marks = 0;
         if (line.includes("\t")) {
           const p = line.split("\t").map((x) => x.trim());
-          if (p.length >= 3 && /^\d+$/.test(p[0])) {
-            name = p[1];
-            marks = Number(p[2]);
-          } else {
-            name = p[0];
-            marks = p[1] !== undefined && p[1] !== "" ? Number(p[1]) : 0;
-          }
+          if (p.length >= 3 && /^\d+$/.test(p[0])) { name = p[1]; marks = Number(p[2]); }
+          else { name = p[0]; marks = p[1] !== undefined && p[1] !== "" ? Number(p[1]) : 0; }
         } else if (line.includes(",")) {
           const p = line.split(",").map((x) => x.trim());
-          if (p.length >= 3 && /^\d+$/.test(p[0])) {
-            name = p[1];
-            marks = Number(p[2]);
-          } else {
-            name = p[0];
-            marks = p[1] !== undefined && p[1] !== "" ? Number(p[1]) : 0;
-          }
+          if (p.length >= 3 && /^\d+$/.test(p[0])) { name = p[1]; marks = Number(p[2]); }
+          else { name = p[0]; marks = p[1] !== undefined && p[1] !== "" ? Number(p[1]) : 0; }
         } else {
           name = line;
           marks = 0;
         }
-
         if (!name.trim()) return;
         if (Number.isNaN(marks) || marks < 0) marks = 0;
-        if (marks > state.maxMarks) {
-          marks = state.maxMarks;
-          clamped++;
-        }
-
-        rows.push({
-          id: uid(),
-          name: name.trim(),
-          marks,
-          originalMarks: marks,
-          isConverted: false
-        });
+        if (marks > state.maxMarks) { marks = state.maxMarks; clamped++; }
+        rows.push({ id: uid(), name: name.trim(), marks, originalMarks: marks, isConverted: false });
       });
 
       return { rows, clamped };
@@ -1664,16 +1881,12 @@
     $("btnOpenBulk").addEventListener("click", () => {
       updateBulkMeta();
       openModal("modalBulk");
-      setTimeout(() => $("bulkTextarea").focus(), 80);
+      setTimeout(() => $("bulkTextarea").focus(), 70);
     });
     $("bulkTextarea").addEventListener("input", updateBulkMeta);
-
     $("btnImportBulk").addEventListener("click", () => {
       const { rows, clamped } = parseBulk($("bulkTextarea").value);
-      if (rows.length === 0) {
-        toast("No valid student rows found");
-        return;
-      }
+      if (rows.length === 0) { toast("No valid student rows found"); return; }
       const mode = document.querySelector('input[name="bulkMode"]:checked').value;
       state.students = mode === "replace" ? rows : state.students.concat(rows);
       $("bulkTextarea").value = "";
@@ -1683,11 +1896,8 @@
       toast(clamped > 0 ? `Imported ${rows.length} (${clamped} clamped)` : `Imported ${rows.length} students`);
     });
 
-    /* ---------- 4. Grace & Actions ---------- */
-    $("btnOpenGrace").addEventListener("click", () => {
-      render();
-      openModal("modalGrace");
-    });
+    /* ---------- 4. Grace & Data Actions Modal ---------- */
+    $("btnOpenGrace").addEventListener("click", () => { render(); openModal("modalGrace"); });
 
     $("btnConvertAll").addEventListener("click", () => {
       let count = 0;
@@ -1700,13 +1910,9 @@
         }
       });
       if (count > 0) {
-        saveState();
-        render();
-        closeModal("modalGrace");
+        saveState(); render(); closeModal("modalGrace");
         toast(`${count} failed student(s) converted to pass`);
-      } else {
-        toast("No failed students to convert");
-      }
+      } else toast("No failed students to convert");
     });
 
     $("btnUndoAll").addEventListener("click", () => {
@@ -1719,27 +1925,119 @@
         }
       });
       if (count > 0) {
-        saveState();
-        render();
-        closeModal("modalGrace");
+        saveState(); render(); closeModal("modalGrace");
         toast(`Restored original marks for ${count} student(s)`);
-      } else {
-        toast("No grace conversions to undo");
-      }
+      } else toast("No grace conversions to undo");
+    });
+
+    $("btnBackupJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${(state.assessmentName || "result").toLowerCase().replace(/[^a-z0-9]+/g, "_")}_backup.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast("JSON backup downloaded");
+    });
+
+    $("btnRestoreJson").addEventListener("click", () => $("jsonFileInput").click());
+    $("jsonFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const p = JSON.parse(ev.target.result);
+          if (!Array.isArray(p.students)) throw new Error("Invalid backup");
+          state = {
+            ...state,
+            ...p,
+            colors: { ...DEFAULT_COLORS, ...(p.colors || {}) },
+            layout: { ...DEFAULT_LAYOUT, ...(p.layout || {}) },
+            templates: Array.isArray(p.templates) ? p.templates : []
+          };
+          saveState();
+          render();
+          closeModal("modalGrace");
+          toast("Backup restored successfully");
+        } catch (err) {
+          toast("Invalid JSON backup file");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
     });
 
     $("btnClearAll").addEventListener("click", () => {
       closeModal("modalGrace");
-      askConfirm("Clear All Data", "Delete all student records permanently? This cannot be undone.", () => {
+      askConfirm("Clear All Students", "Delete all student records permanently? This cannot be undone.", () => {
         state.students = [];
         saveState();
         render();
-        toast("All student data cleared");
+        toast("All students cleared");
       });
     });
 
-    /* ---------- 5. Settings & Colors ---------- */
-    $("btnOpenSettings").addEventListener("click", () => {
+    /* ---------- 5. Settings, Colors & Templates Modal ---------- */
+    function renderTemplates() {
+      const wrap = $("templateList");
+      wrap.innerHTML = "";
+      if (state.templates.length === 0) {
+        wrap.innerHTML = '<div style="font-size:12px; color:#94a3b8; font-style:italic;">No saved templates yet.</div>';
+        return;
+      }
+      state.templates.forEach((tpl) => {
+        const div = document.createElement("div");
+        div.className = "template-item";
+
+        const info = document.createElement("div");
+        info.innerHTML = `<div class="template-name">${escapeHtml(tpl.name)}</div>
+          <div class="template-meta">${escapeHtml(tpl.className || "")} • ${escapeHtml(tpl.subjectName || "")} • Pass: ${tpl.passingMarks}/${tpl.maxMarks}</div>`;
+
+        const btns = document.createElement("div");
+        btns.style.cssText = "display:flex; gap:6px; flex-shrink:0;";
+
+        const loadBtn = document.createElement("button");
+        loadBtn.type = "button";
+        loadBtn.className = "btn btn-primary btn-sm";
+        loadBtn.textContent = "Load";
+        loadBtn.addEventListener("click", () => {
+          state.schoolName = tpl.schoolName;
+          state.assessmentName = tpl.assessmentName;
+          state.className = tpl.className;
+          state.subjectName = tpl.subjectName;
+          state.logoDataUrl = tpl.logoDataUrl || "";
+          state.passingMarks = tpl.passingMarks;
+          state.maxMarks = tpl.maxMarks;
+          state.colors = { ...DEFAULT_COLORS, ...(tpl.colors || {}) };
+          state.layout = { ...DEFAULT_LAYOUT, ...(tpl.layout || {}) };
+          saveState();
+          render();
+          syncSettingsInputs();
+          toast(`Loaded "${tpl.name}"`);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger-soft btn-sm";
+        delBtn.textContent = "Del";
+        delBtn.addEventListener("click", () => {
+          state.templates = state.templates.filter((x) => x.id !== tpl.id);
+          saveState();
+          renderTemplates();
+          toast("Template deleted");
+        });
+
+        btns.append(loadBtn, delBtn);
+        div.append(info, btns);
+        wrap.appendChild(div);
+      });
+    }
+
+    function syncSettingsInputs() {
       $("inputPassing").value = state.passingMarks;
       $("inputMax").value = state.maxMarks;
       $("pickPassBg").value = state.colors.passBg;
@@ -1748,6 +2046,11 @@
       $("pickFailText").value = state.colors.failText;
       $("pickConvBg").value = state.colors.convBg;
       $("pickConvText").value = state.colors.convText;
+    }
+
+    $("btnOpenSettings").addEventListener("click", () => {
+      syncSettingsInputs();
+      renderTemplates();
       openModal("modalSettings");
     });
 
@@ -1759,6 +2062,61 @@
       $("pickConvBg").value = DEFAULT_COLORS.convBg;
       $("pickConvText").value = DEFAULT_COLORS.convText;
       toast("Default colors loaded (tap Save)");
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-preset");
+        if (key === "standard") {
+          Object.assign(state.layout, {
+            paperSize: "A4", orientation: "portrait", columns: 1, fontSize: 13, rowPadding: 7, margin: 12,
+            colorHighlight: true, showSummary: true, showTeacherSig: true, showPrincipalSig: true
+          });
+          toast("Preset applied: Standard A4");
+        } else if (key === "compact2") {
+          Object.assign(state.layout, {
+            paperSize: "A4", orientation: "portrait", columns: 2, fontSize: 11, rowPadding: 4, margin: 8,
+            colorHighlight: true, showSummary: true, showTeacherSig: false, showPrincipalSig: false
+          });
+          toast("Preset applied: Compact 2-Column");
+        } else if (key === "official") {
+          Object.assign(state.layout, {
+            paperSize: "A4", orientation: "portrait", columns: 1, fontSize: 13, rowPadding: 8, margin: 14,
+            colorHighlight: true, showLogo: true, showSummary: true, showPassPct: true, showDate: true,
+            showTeacherSig: true, showPrincipalSig: true
+          });
+          toast("Preset applied: Official Report");
+        } else if (key === "plainbw") {
+          Object.assign(state.layout, {
+            paperSize: "A4", orientation: "portrait", columns: 1, fontSize: 12, rowPadding: 6, margin: 10,
+            colorHighlight: false, showSummary: true, showOrigBadge: false
+          });
+          toast("Preset applied: Plain B&W");
+        }
+        saveState();
+      });
+    });
+
+    $("btnSaveTemplate").addEventListener("click", () => {
+      const name = $("inputTemplateName").value.trim();
+      if (!name) { toast("Enter a template name"); return; }
+      state.templates.push({
+        id: uid(),
+        name,
+        schoolName: state.schoolName,
+        assessmentName: state.assessmentName,
+        className: state.className,
+        subjectName: state.subjectName,
+        logoDataUrl: state.logoDataUrl,
+        passingMarks: state.passingMarks,
+        maxMarks: state.maxMarks,
+        colors: { ...state.colors },
+        layout: { ...state.layout }
+      });
+      $("inputTemplateName").value = "";
+      saveState();
+      renderTemplates();
+      toast(`Template "${name}" saved`);
     });
 
     $("btnSaveSettings").addEventListener("click", () => {
@@ -1780,19 +2138,405 @@
       toast("Settings saved");
     });
 
-    /* ---------- 6. Export & Print ---------- */
-    $("btnOpenExport").addEventListener("click", () => openModal("modalExport"));
+    /* ---------- 6. Export Studio Modal ---------- */
+    function syncExportInputs() {
+      const l = state.layout;
+      $("expPaper").value = l.paperSize;
+      $("expOrient").value = l.orientation;
+      $("expCols").value = String(l.columns);
+      $("expFontSize").value = String(l.fontSize);
+      $("expRowPad").value = String(l.rowPadding);
+      $("expMargin").value = String(l.margin);
+      $("expFilter").value = l.filter;
+      $("expSort").value = l.sort;
+      $("expWatermark").value = l.watermark;
+      $("expFooterNote").value = l.footerNote;
 
-    $("btnPrintPdf").addEventListener("click", () => {
-      closeModal("modalExport");
-      setTimeout(() => window.print(), 150);
+      $("tgLogo").checked = l.showLogo;
+      $("tgSchoolName").checked = l.showSchoolName;
+      $("tgAssessment").checked = l.showAssessment;
+      $("tgClass").checked = l.showClass;
+      $("tgSubject").checked = l.showSubject;
+      $("tgDate").checked = l.showDate;
+      $("tgSummary").checked = l.showSummary;
+      $("tgPassPct").checked = l.showPassPct;
+      $("tgSr").checked = l.showSr;
+      $("tgOrigBadge").checked = l.showOrigBadge;
+      $("tgColors").checked = l.colorHighlight;
+      $("tgTeacherSig").checked = l.showTeacherSig;
+      $("tgPrincipalSig").checked = l.showPrincipalSig;
+
+      $("lblFontSize").textContent = `${l.fontSize}px`;
+      $("lblRowPad").textContent = `${l.rowPadding}px`;
+      $("lblMargin").textContent = `${l.margin}mm`;
+      updateExportSummaryBar();
+    }
+
+    function readExportInputs() {
+      state.layout = {
+        paperSize: $("expPaper").value,
+        orientation: $("expOrient").value,
+        columns: Number($("expCols").value),
+        fontSize: Number($("expFontSize").value),
+        rowPadding: Number($("expRowPad").value),
+        margin: Number($("expMargin").value),
+        filter: $("expFilter").value,
+        sort: $("expSort").value,
+        watermark: $("expWatermark").value.trim(),
+        footerNote: $("expFooterNote").value.trim(),
+        showLogo: $("tgLogo").checked,
+        showSchoolName: $("tgSchoolName").checked,
+        showAssessment: $("tgAssessment").checked,
+        showClass: $("tgClass").checked,
+        showSubject: $("tgSubject").checked,
+        showDate: $("tgDate").checked,
+        showSummary: $("tgSummary").checked,
+        showPassPct: $("tgPassPct").checked,
+        showSr: $("tgSr").checked,
+        showOrigBadge: $("tgOrigBadge").checked,
+        colorHighlight: $("tgColors").checked,
+        showTeacherSig: $("tgTeacherSig").checked,
+        showPrincipalSig: $("tgPrincipalSig").checked
+      };
+      $("lblFontSize").textContent = `${state.layout.fontSize}px`;
+      $("lblRowPad").textContent = `${state.layout.rowPadding}px`;
+      $("lblMargin").textContent = `${state.layout.margin}mm`;
+      saveState();
+      updateExportSummaryBar();
+    }
+
+    function updateExportSummaryBar() {
+      const list = getProcessedStudents();
+      const l = state.layout;
+      $("exportSummaryBar").innerHTML = `
+        <span>Sheet: ${l.paperSize} ${l.orientation} • ${l.columns} Col</span>
+        <span>Showing ${list.length} of ${state.students.length} student(s)</span>
+      `;
+    }
+
+    $("btnOpenExport").addEventListener("click", () => {
+      syncExportInputs();
+      openModal("modalExport");
     });
 
-    $("btnExportCsv").addEventListener("click", () => {
-      if (state.students.length === 0) {
-        toast("No students to export");
-        return;
+    [
+      "expPaper", "expOrient", "expCols", "expFontSize", "expRowPad", "expMargin",
+      "expFilter", "expSort", "expWatermark", "expFooterNote",
+      "tgLogo", "tgSchoolName", "tgAssessment", "tgClass", "tgSubject", "tgDate",
+      "tgSummary", "tgPassPct", "tgSr", "tgOrigBadge", "tgColors", "tgTeacherSig", "tgPrincipalSig"
+    ].forEach((id) => {
+      $(id).addEventListener("input", readExportInputs);
+      $(id).addEventListener("change", readExportInputs);
+    });
+
+    /* --- 6A. Print / Save PDF --- */
+    function buildPrintSheet() {
+      const l = state.layout;
+      const list = getProcessedStudents();
+      const stats = getStats();
+      const nowStr = new Date().toLocaleString();
+
+      $("dynamicPageStyle").textContent = `@page { size: ${l.paperSize} ${l.orientation}; margin: ${l.margin}mm; }`;
+
+      const metaParts = [];
+      if (l.showAssessment && state.assessmentName) metaParts.push(`Test: ${escapeHtml(state.assessmentName)}`);
+      if (l.showClass && state.className) metaParts.push(`Class: ${escapeHtml(state.className)}`);
+      if (l.showSubject && state.subjectName) metaParts.push(`Subject: ${escapeHtml(state.subjectName)}`);
+      if (l.showDate) metaParts.push(`Date: ${escapeHtml(nowStr)}`);
+
+      const cols = Math.max(1, Math.min(3, l.columns));
+      const chunkSize = Math.ceil(list.length / cols) || 1;
+      const chunks = [];
+      for (let i = 0; i < cols; i++) {
+        const part = list.slice(i * chunkSize, (i + 1) * chunkSize);
+        if (part.length > 0 || i === 0) chunks.push(part);
       }
+
+      const tablesHtml = chunks.map((chunk) => {
+        const rowsHtml = chunk.map((s) => {
+          const st = getStatus(s);
+          let style = "";
+          if (l.colorHighlight) {
+            if (st === "grace") style = `background:${state.colors.convBg};color:${state.colors.convText};`;
+            else if (st === "fail") style = `background:${state.colors.failBg};color:${state.colors.failText};`;
+            else style = `background:${state.colors.passBg};color:${state.colors.passText};`;
+          }
+          const orig = st === "grace" && l.showOrigBadge ? ` <span style="font-size:0.8em;opacity:0.85;">(Orig: ${s.originalMarks})</span>` : "";
+          return `<tr style="${style}">
+            ${l.showSr ? `<td class="ps-center" style="padding:${l.rowPadding}px 6px;width:40px;">${s._sr}</td>` : ""}
+            <td style="padding:${l.rowPadding}px 8px;font-weight:600;">${escapeHtml(s.name)}</td>
+            <td class="ps-center" style="padding:${l.rowPadding}px 6px;font-weight:700;white-space:nowrap;">${s.marks}${orig}</td>
+          </tr>`;
+        }).join("");
+
+        return `<table class="ps-table" style="font-size:${l.fontSize}px;">
+          <thead><tr>
+            ${l.showSr ? `<th class="ps-center" style="padding:${l.rowPadding}px 6px;width:40px;">Sr.</th>` : ""}
+            <th style="padding:${l.rowPadding}px 8px;">Student Name</th>
+            <th class="ps-center" style="padding:${l.rowPadding}px 6px;">Marks (${state.maxMarks})</th>
+          </tr></thead>
+          <tbody>${rowsHtml || `<tr><td colspan="${l.showSr ? 3 : 2}" class="ps-center" style="padding:12px;">No students</td></tr>`}</tbody>
+        </table>`;
+      }).join("");
+
+      const summaryHtml = l.showSummary ? `<div class="ps-summary">
+        <span class="ps-sum-pill">Total: ${stats.total}</span>
+        <span class="ps-sum-pill">Pass: ${stats.pass}</span>
+        <span class="ps-sum-pill">Fail: ${stats.fail}</span>
+        <span class="ps-sum-pill">Grace: ${stats.grace}</span>
+        ${l.showPassPct ? `<span class="ps-sum-pill">Pass %: ${stats.pct}%</span>` : ""}
+      </div>` : "";
+
+      const sigsHtml = (l.showTeacherSig || l.showPrincipalSig) ? `<div class="ps-sigs">
+        ${l.showTeacherSig ? `<div class="ps-sig-box">Class Teacher Signature</div>` : ""}
+        ${l.showPrincipalSig ? `<div class="ps-sig-box">Principal / Headmaster Signature</div>` : ""}
+      </div>` : "";
+
+      $("printSheet").innerHTML = `
+        ${l.watermark ? `<div class="ps-watermark">${escapeHtml(l.watermark)}</div>` : ""}
+        <div class="ps-content">
+          <div class="ps-header">
+            ${l.showLogo && state.logoDataUrl ? `<img src="${state.logoDataUrl}" class="ps-logo" alt="Logo" />` : ""}
+            <div>
+              ${l.showSchoolName ? `<div class="ps-school">${escapeHtml(state.schoolName)}</div>` : ""}
+              ${metaParts.length ? `<div class="ps-meta">${metaParts.join("  •  ")}</div>` : ""}
+            </div>
+          </div>
+          ${summaryHtml}
+          <div class="ps-cols" style="grid-template-columns:repeat(${chunks.length}, 1fr);">${tablesHtml}</div>
+          <div class="ps-footer">
+            ${l.footerNote ? `<div class="ps-note">Note: ${escapeHtml(l.footerNote)}</div>` : ""}
+            ${sigsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    $("btnPrintPdf").addEventListener("click", () => {
+      readExportInputs();
+      buildPrintSheet();
+      closeModal("modalExport");
+      setTimeout(() => window.print(), 180);
+    });
+
+    /* --- 6B. Download High-Res PNG Image (100% Offline HTML5 Canvas) --- */
+    $("btnDownloadPng").addEventListener("click", async () => {
+      readExportInputs();
+      const l = state.layout;
+      const list = getProcessedStudents();
+      const stats = getStats();
+      const nowStr = new Date().toLocaleString();
+
+      const scale = 2;
+      const baseW = l.orientation === "landscape" ? 1120 : 820;
+      const padX = Math.round(l.margin * 2.2);
+      const innerW = baseW - padX * 2;
+      const cols = Math.max(1, Math.min(3, l.columns));
+      const colGap = 16;
+      const colW = (innerW - colGap * (cols - 1)) / cols;
+      const rowH = Math.round(l.fontSize + l.rowPadding * 2 + 6);
+      const headH = rowH + 4;
+      const chunkSize = Math.ceil(list.length / cols) || 1;
+
+      const headerBlockH = (l.showSchoolName || l.showLogo || l.showAssessment || l.showClass || l.showSubject || l.showDate) ? 98 : 16;
+      const summaryBlockH = l.showSummary ? 44 : 0;
+      const tableBlockH = headH + chunkSize * rowH + 10;
+      const noteH = l.footerNote ? 30 : 0;
+      const sigH = (l.showTeacherSig || l.showPrincipalSig) ? 72 : 16;
+      const baseH = padX + headerBlockH + summaryBlockH + tableBlockH + noteH + sigH + padX;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = baseW * scale;
+      canvas.height = baseH * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      // Background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, baseW, baseH);
+
+      // Optional Watermark
+      if (l.watermark) {
+        ctx.save();
+        ctx.translate(baseW / 2, baseH / 2);
+        ctx.rotate(-Math.PI / 6);
+        ctx.font = "800 54px system-ui, sans-serif";
+        ctx.fillStyle = "rgba(15, 23, 42, 0.06)";
+        ctx.textAlign = "center";
+        ctx.fillText(l.watermark, 0, 0);
+        ctx.restore();
+      }
+
+      let y = padX;
+
+      // Header
+      if (headerBlockH > 20) {
+        let textCenterX = baseW / 2;
+        if (l.showLogo && state.logoDataUrl) {
+          try {
+            const img = new Image();
+            await new Promise((res, rej) => {
+              img.onload = res; img.onerror = rej; img.src = state.logoDataUrl;
+            });
+            ctx.drawImage(img, padX, y + 6, 56, 56);
+            textCenterX = baseW / 2 + 12;
+          } catch (e) {}
+        }
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#0f172a";
+        if (l.showSchoolName) {
+          ctx.font = "800 22px system-ui, sans-serif";
+          ctx.fillText(state.schoolName, textCenterX, y + 30);
+        }
+        const metaParts = [];
+        if (l.showAssessment && state.assessmentName) metaParts.push(`Test: ${state.assessmentName}`);
+        if (l.showClass && state.className) metaParts.push(`Class: ${state.className}`);
+        if (l.showSubject && state.subjectName) metaParts.push(`Subject: ${state.subjectName}`);
+        if (l.showDate) metaParts.push(`Date: ${nowStr}`);
+        if (metaParts.length) {
+          ctx.font = "600 12px system-ui, sans-serif";
+          ctx.fillStyle = "#475569";
+          ctx.fillText(metaParts.join("  •  "), textCenterX, y + 54);
+        }
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padX, y + 76);
+        ctx.lineTo(baseW - padX, y + 76);
+        ctx.stroke();
+      }
+      y += headerBlockH;
+
+      // Summary Strip
+      if (l.showSummary) {
+        const items = [
+          `Total: ${stats.total}`,
+          `Pass: ${stats.pass}`,
+          `Fail: ${stats.fail}`,
+          `Grace: ${stats.grace}`
+        ];
+        if (l.showPassPct) items.push(`Pass %: ${stats.pct}%`);
+        const pillW = (innerW - (items.length - 1) * 8) / items.length;
+        ctx.font = "700 12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        items.forEach((txt, i) => {
+          const px = padX + i * (pillW + 8);
+          ctx.fillStyle = "#f8fafc";
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 1;
+          ctx.fillRect(px, y, pillW, 28);
+          ctx.strokeRect(px, y, pillW, 28);
+          ctx.fillStyle = "#0f172a";
+          ctx.fillText(txt, px + pillW / 2, y + 18);
+        });
+        y += summaryBlockH;
+      }
+
+      // Multi-column Tables
+      for (let c = 0; c < cols; c++) {
+        const chunk = list.slice(c * chunkSize, (c + 1) * chunkSize);
+        const tx = padX + c * (colW + colGap);
+        let ty = y;
+        const srW = l.showSr ? 38 : 0;
+        const marksW = Math.max(82, colW * 0.28);
+        const nameW = colW - srW - marksW;
+
+        // Table Header
+        ctx.fillStyle = "#f1f5f9";
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1;
+        ctx.fillRect(tx, ty, colW, headH);
+        ctx.strokeRect(tx, ty, colW, headH);
+
+        ctx.fillStyle = "#334155";
+        ctx.font = `800 ${Math.max(9, l.fontSize - 1)}px system-ui, sans-serif`;
+        if (l.showSr) {
+          ctx.textAlign = "center";
+          ctx.fillText("SR", tx + srW / 2, ty + headH / 2 + 4);
+        }
+        ctx.textAlign = "left";
+        ctx.fillText("STUDENT NAME", tx + srW + 8, ty + headH / 2 + 4);
+        ctx.textAlign = "center";
+        ctx.fillText(`MARKS (${state.maxMarks})`, tx + srW + nameW + marksW / 2, ty + headH / 2 + 4);
+        ty += headH;
+
+        chunk.forEach((s) => {
+          const st = getStatus(s);
+          let bg = "#ffffff", fg = "#0f172a";
+          if (l.colorHighlight) {
+            if (st === "grace") { bg = state.colors.convBg; fg = state.colors.convText; }
+            else if (st === "fail") { bg = state.colors.failBg; fg = state.colors.failText; }
+            else { bg = state.colors.passBg; fg = state.colors.passText; }
+          }
+          ctx.fillStyle = bg;
+          ctx.fillRect(tx, ty, colW, rowH);
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.strokeRect(tx, ty, colW, rowH);
+
+          ctx.fillStyle = fg;
+          ctx.font = `600 ${l.fontSize}px system-ui, sans-serif`;
+          if (l.showSr) {
+            ctx.textAlign = "center";
+            ctx.fillText(String(s._sr), tx + srW / 2, ty + rowH / 2 + 4);
+          }
+          ctx.textAlign = "left";
+          const maxChars = Math.max(10, Math.floor(nameW / (l.fontSize * 0.56)));
+          const dispName = s.name.length > maxChars ? s.name.slice(0, maxChars - 1) + "…" : s.name;
+          ctx.fillText(dispName, tx + srW + 8, ty + rowH / 2 + 4);
+
+          ctx.textAlign = "center";
+          ctx.font = `800 ${l.fontSize}px system-ui, sans-serif`;
+          const markTxt = st === "grace" && l.showOrigBadge ? `${s.marks} (${s.originalMarks})` : String(s.marks);
+          ctx.fillText(markTxt, tx + srW + nameW + marksW / 2, ty + rowH / 2 + 4);
+          ty += rowH;
+        });
+      }
+
+      y += tableBlockH;
+
+      // Footer Note
+      if (l.footerNote) {
+        ctx.textAlign = "left";
+        ctx.font = "italic 12px system-ui, sans-serif";
+        ctx.fillStyle = "#334155";
+        ctx.fillText(`Note: ${l.footerNote}`, padX, y + 14);
+        y += noteH;
+      }
+
+      // Signatures
+      if (l.showTeacherSig || l.showPrincipalSig) {
+        const sy = y + 36;
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1;
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "700 12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        const w = 200;
+        if (l.showTeacherSig) {
+          ctx.beginPath(); ctx.moveTo(padX, sy); ctx.lineTo(padX + w, sy); ctx.stroke();
+          ctx.fillText("Class Teacher Signature", padX + w / 2, sy + 18);
+        }
+        if (l.showPrincipalSig) {
+          ctx.beginPath(); ctx.moveTo(baseW - padX - w, sy); ctx.lineTo(baseW - padX, sy); ctx.stroke();
+          ctx.fillText("Principal / Headmaster", baseW - padX - w / 2, sy + 18);
+        }
+      }
+
+      const link = document.createElement("a");
+      link.download = `${(state.assessmentName || "result").toLowerCase().replace(/[^a-z0-9]+/g, "_")}_sheet.png`;
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      toast("PNG image downloaded");
+    });
+
+    /* --- 6C. Export CSV (Respects filter & sort) --- */
+    $("btnExportCsv").addEventListener("click", () => {
+      readExportInputs();
+      const list = getProcessedStudents();
+      if (list.length === 0) { toast("No students match current filter"); return; }
+
       const rows = [
         ["School", `"${(state.schoolName || "").replace(/"/g, '""')}"`],
         ["Assessment", `"${(state.assessmentName || "").replace(/"/g, '""')}"`],
@@ -1801,16 +2545,13 @@
         [],
         ["Sr. No.", "Student Name", "Marks", "Original Marks", "Status"]
       ];
-      state.students.forEach((s, i) => {
-        const status = s.isConverted
-          ? "Grace (Converted)"
-          : Number(s.marks) < Number(state.passingMarks)
-          ? "Fail"
-          : "Pass";
-        rows.push([i + 1, `"${String(s.name).replace(/"/g, '""')}"`, s.marks, s.originalMarks, status]);
+      list.forEach((s) => {
+        const st = getStatus(s);
+        const label = st === "grace" ? "Grace (Converted)" : st === "fail" ? "Fail" : "Pass";
+        rows.push([s._sr, `"${String(s.name).replace(/"/g, '""')}"`, s.marks, s.originalMarks, label]);
       });
 
-      const csv = rows.map((r) => r.join(",")).join("\n");
+      const csv = "\uFEFF" + rows.map((r) => r.join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1820,102 +2561,10 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      closeModal("modalExport");
       toast("CSV downloaded");
     });
 
-    /* ---------- 7. Edit Student ---------- */
-    function openEditModal(id) {
-      const s = state.students.find((x) => x.id === id);
-      if (!s) return;
-      editingId = id;
-
-      $("editName").value = s.name;
-      $("editMarks").value = s.marks;
-      $("editMarks").max = String(state.maxMarks);
-      $("editMaxHint").textContent = state.maxMarks;
-
-      const isConv = Boolean(s.isConverted);
-      const isFail = !isConv && Number(s.marks) < Number(state.passingMarks);
-
-      if (isConv) {
-        $("editOrigHint").textContent = `Original marks before grace: ${s.originalMarks}`;
-        $("editOrigHint").style.display = "block";
-        $("btnEditRestoreOrig").style.display = "inline-flex";
-        $("btnEditConvertGrace").style.display = "none";
-      } else if (isFail) {
-        $("editOrigHint").style.display = "none";
-        $("btnEditConvertGrace").style.display = "inline-flex";
-        $("btnEditRestoreOrig").style.display = "none";
-      } else {
-        $("editOrigHint").style.display = "none";
-        $("btnEditConvertGrace").style.display = "none";
-        $("btnEditRestoreOrig").style.display = "none";
-      }
-
-      openModal("modalEdit");
-    }
-
-    $("btnEditSave").addEventListener("click", () => {
-      const s = state.students.find((x) => x.id === editingId);
-      if (!s) return;
-      const name = $("editName").value.trim();
-      let marks = Number($("editMarks").value);
-      if (!name) {
-        toast("Name cannot be empty");
-        return;
-      }
-      if (Number.isNaN(marks) || marks < 0) marks = 0;
-      if (marks > state.maxMarks) marks = state.maxMarks;
-
-      s.name = name;
-      if (marks !== Number(s.marks)) {
-        s.marks = marks;
-        s.originalMarks = marks;
-        s.isConverted = false;
-      }
-      saveState();
-      render();
-      closeModal("modalEdit");
-      toast("Student updated");
-    });
-
-    $("btnEditConvertGrace").addEventListener("click", () => {
-      const s = state.students.find((x) => x.id === editingId);
-      if (!s) return;
-      s.originalMarks = s.marks;
-      s.marks = state.passingMarks;
-      s.isConverted = true;
-      saveState();
-      render();
-      closeModal("modalEdit");
-      toast(`${s.name} converted to pass`);
-    });
-
-    $("btnEditRestoreOrig").addEventListener("click", () => {
-      const s = state.students.find((x) => x.id === editingId);
-      if (!s) return;
-      s.marks = s.originalMarks;
-      s.isConverted = false;
-      saveState();
-      render();
-      closeModal("modalEdit");
-      toast("Original marks restored");
-    });
-
-    $("btnEditDelete").addEventListener("click", () => {
-      const s = state.students.find((x) => x.id === editingId);
-      if (!s) return;
-      closeModal("modalEdit");
-      askConfirm("Delete Student", `Remove "${s.name}" from the list?`, () => {
-        state.students = state.students.filter((x) => x.id !== s.id);
-        saveState();
-        render();
-        toast("Student deleted");
-      });
-    });
-
-    /* ---------- 8. Confirm Modal ---------- */
+    /* ---------- 7. Confirm Modal ---------- */
     $("btnConfirmProceed").addEventListener("click", () => {
       if (typeof pendingConfirm === "function") pendingConfirm();
       pendingConfirm = null;
