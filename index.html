@@ -866,4 +866,1066 @@
 
     <!-- 1. School & Assessment Header Card (Tap to Edit) -->
     <header id="headerCard" class="header-card" role="button" tabindex="0" aria-label="Edit School and Assessment Details">
-      <div class="h
+      <div class="header-top">
+        <div class="logo-box">
+          <img id="headerLogoImg" alt="School Logo" />
+          <span id="headerLogoPlaceholder" class="logo-placeholder">LOGO</span>
+        </div>
+        <div class="header-title-wrap">
+          <h1 id="displaySchoolName" class="school-name">RAHMANIA ENGLISH SCHOOL</h1>
+          <div class="edit-hint no-print">Tap to edit school, test, class &amp; subject</div>
+        </div>
+        <div class="edit-icon-btn no-print" aria-hidden="true">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- 3 Separate Badges for Assessment, Class, Subject -->
+      <div class="meta-pills">
+        <div class="meta-pill">
+          <strong>Test:</strong>
+          <span id="displayAssessment">Unit Test 1</span>
+        </div>
+        <div class="meta-pill">
+          <strong>Class:</strong>
+          <span id="displayClass">Class 5th B</span>
+        </div>
+        <div class="meta-pill">
+          <strong>Subject:</strong>
+          <span id="displaySubject">Computer Science</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Compact 4-Column Summary Strip -->
+    <section class="summary-grid" aria-label="Result Summary">
+      <div class="stat-card">
+        <div class="stat-label">Total</div>
+        <div id="statTotal" class="stat-value">0</div>
+      </div>
+      <div class="stat-card stat-pass">
+        <div class="stat-label">Pass</div>
+        <div id="statPass" class="stat-value">0</div>
+      </div>
+      <div class="stat-card stat-fail">
+        <div class="stat-label">Fail</div>
+        <div id="statFail" class="stat-value">0</div>
+      </div>
+      <div class="stat-card stat-conv">
+        <div class="stat-label">Grace</div>
+        <div id="statConv" class="stat-value">0</div>
+      </div>
+    </section>
+
+    <!-- 3. Clean 5-Button Action Toolbar (Zero duplicates) -->
+    <nav class="toolbar no-print" aria-label="Main Actions">
+      <button type="button" id="btnOpenAdd" class="tool-btn btn-add">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        <span>+ Add</span>
+      </button>
+
+      <button type="button" id="btnOpenBulk" class="tool-btn btn-bulk">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+        <span>Bulk</span>
+      </button>
+
+      <button type="button" id="btnOpenGrace" class="tool-btn btn-grace">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+        </svg>
+        <span>Grace</span>
+      </button>
+
+      <button type="button" id="btnOpenSettings" class="tool-btn btn-settings">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>Settings</span>
+      </button>
+
+      <button type="button" id="btnOpenExport" class="tool-btn btn-export">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+        </svg>
+        <span>Export</span>
+      </button>
+    </nav>
+
+    <!-- 4. Full-Width 3-Column Marks Table -->
+    <section class="table-card" aria-label="Student Marks Table">
+      <table class="marks-table">
+        <thead>
+          <tr>
+            <th class="col-sr">Sr.</th>
+            <th class="col-name">Student Name</th>
+            <th class="col-marks">
+              Marks
+              <span class="max-sub">Max: <span id="tableMaxLabel">100</span></span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="marksTableBody"></tbody>
+      </table>
+
+      <div class="table-footer">
+        <div class="legend-group">
+          <span class="legend-item">
+            <span id="legendPassSwatch" class="swatch"></span>
+            Pass (&ge; <span id="legendPassVal">35</span>)
+          </span>
+          <span class="legend-item">
+            <span id="legendFailSwatch" class="swatch"></span>
+            Fail (&lt; <span id="legendFailVal">35</span>)
+          </span>
+          <span class="legend-item">
+            <span id="legendConvSwatch" class="swatch"></span>
+            Grace
+          </span>
+        </div>
+        <span class="tap-tip no-print">Tap any student row to edit</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================
+       DEDICATED POPUPS / MODALS
+       ========================================================= -->
+
+  <!-- Modal 1: School & Assessment Details -->
+  <div id="modalDetails" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="detailsTitle" class="modal-title">School &amp; Assessment Details</h2>
+        <button type="button" class="close-btn" data-close="modalDetails" aria-label="Close">✕</button>
+      </div>
+
+      <div class="form-stack">
+        <!-- Logo Uploader -->
+        <div class="logo-upload-box">
+          <div class="logo-preview-lg">
+            <img id="modalLogoPreview" alt="Logo Preview" />
+            <span id="modalLogoFallback" class="logo-placeholder">NO LOGO</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <input type="file" id="logoInput" accept="image/*" style="display:none;" />
+            <button type="button" id="btnUploadLogo" class="btn btn-primary btn-sm">Upload Logo</button>
+            <button type="button" id="btnRemoveLogo" class="btn btn-danger-soft btn-sm" style="display:none;">Remove Logo</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="inputSchoolName" class="field-label">School Name</label>
+          <input type="text" id="inputSchoolName" class="text-input" placeholder="e.g., Rahmania English School" />
+        </div>
+
+        <div>
+          <label for="inputAssessment" class="field-label">Assessment / Test Name</label>
+          <input type="text" id="inputAssessment" class="text-input" placeholder="e.g., Unit Test 1 / Mid-Term Exam" />
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label for="inputClass" class="field-label">Class / Section</label>
+            <input type="text" id="inputClass" class="text-input" placeholder="e.g., Class 5th B" />
+          </div>
+          <div>
+            <label for="inputSubject" class="field-label">Subject</label>
+            <input type="text" id="inputSubject" class="text-input" placeholder="e.g., Computer Science" />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="modalDetails">Cancel</button>
+          <button type="button" id="btnSaveDetails" class="btn btn-primary">Save Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Add Student -->
+  <div id="modalAdd" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="addTitle" class="modal-title">Add Student</h2>
+        <button type="button" class="close-btn" data-close="modalAdd" aria-label="Close">✕</button>
+      </div>
+
+      <form id="formAdd" class="form-stack">
+        <div>
+          <label for="addName" class="field-label">Student Name</label>
+          <input type="text" id="addName" class="text-input" placeholder="e.g., Ayaan Khan" required />
+        </div>
+        <div>
+          <label for="addMarks" class="field-label">Marks (0 – <span id="addMaxHint">100</span>)</label>
+          <input type="number" id="addMarks" class="text-input" min="0" step="1" placeholder="e.g., 45" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="modalAdd">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Bulk Paste -->
+  <div id="modalBulk" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bulkTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="bulkTitle" class="modal-title">Bulk Paste Students</h2>
+        <button type="button" class="close-btn" data-close="modalBulk" aria-label="Close">✕</button>
+      </div>
+
+      <div class="form-stack">
+        <p style="font-size:12.5px; color:#64748b; line-height:1.45;">
+          Paste from Excel / Google Sheets (<strong>Tab-separated</strong>), CSV (<strong>Name, Marks</strong>), or names only. Header lines are skipped automatically.
+        </p>
+
+        <textarea
+          id="bulkTextarea"
+          class="textarea-input"
+          rows="6"
+          placeholder="Ayaan Khan&#9;78&#10;Fatima Noor, 28&#10;Zaid Ahmed, 64&#10;Ayesha Siddiqui"
+        ></textarea>
+
+        <div class="radio-row">
+          <label><input type="radio" name="bulkMode" value="append" checked /> Append to list</label>
+          <label><input type="radio" name="bulkMode" value="replace" /> Replace entire list</label>
+        </div>
+
+        <div class="bulk-meta">
+          <span>Detected students: <strong id="bulkCount" style="color:#2563eb;">0</strong></span>
+          <span id="bulkClampNote" style="color:#d97706; font-weight:700;"></span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="modalBulk">Cancel</button>
+          <button type="button" id="btnImportBulk" class="btn btn-primary">Import</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Grace & Actions -->
+  <div id="modalGrace" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="graceTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="graceTitle" class="modal-title">Grace &amp; Actions</h2>
+        <button type="button" class="close-btn" data-close="modalGrace" aria-label="Close">✕</button>
+      </div>
+
+      <div class="form-stack">
+        <button type="button" id="btnConvertAll" class="action-card action-amber">
+          <div>
+            <div class="action-card-title">Convert All Failed to Pass</div>
+            <div id="graceFailDesc" class="action-card-desc">0 failed student(s) ready</div>
+          </div>
+          <span class="action-badge" style="background:#d97706;">Apply</span>
+        </button>
+
+        <button type="button" id="btnUndoAll" class="action-card action-blue">
+          <div>
+            <div class="action-card-title">Undo All Conversions</div>
+            <div id="graceConvDesc" class="action-card-desc">0 grace student(s) can be restored</div>
+          </div>
+          <span class="action-badge" style="background:#2563eb;">Undo</span>
+        </button>
+
+        <button type="button" id="btnClearAll" class="action-card action-danger">
+          <div>
+            <div class="action-card-title">Clear All Data</div>
+            <div class="action-card-desc">Remove all student records permanently</div>
+          </div>
+          <span class="action-badge" style="background:#dc2626;">Clear</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Settings & Colors -->
+  <div id="modalSettings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="settingsTitle" class="modal-title">Marks &amp; Color Settings</h2>
+        <button type="button" class="close-btn" data-close="modalSettings" aria-label="Close">✕</button>
+      </div>
+
+      <div class="form-stack">
+        <div class="form-row-2">
+          <div>
+            <label for="inputPassing" class="field-label">Passing Marks</label>
+            <input type="number" id="inputPassing" class="text-input" min="0" />
+          </div>
+          <div>
+            <label for="inputMax" class="field-label">Max Marks</label>
+            <input type="number" id="inputMax" class="text-input" min="1" />
+          </div>
+        </div>
+
+        <div class="color-row">
+          <span class="color-row-label">Pass</span>
+          <div class="color-pickers">
+            <label>BG <input type="color" id="pickPassBg" /></label>
+            <label>Text <input type="color" id="pickPassText" /></label>
+          </div>
+        </div>
+
+        <div class="color-row">
+          <span class="color-row-label">Fail</span>
+          <div class="color-pickers">
+            <label>BG <input type="color" id="pickFailBg" /></label>
+            <label>Text <input type="color" id="pickFailText" /></label>
+          </div>
+        </div>
+
+        <div class="color-row">
+          <span class="color-row-label">Grace / Converted</span>
+          <div class="color-pickers">
+            <label>BG <input type="color" id="pickConvBg" /></label>
+            <label>Text <input type="color" id="pickConvText" /></label>
+          </div>
+        </div>
+
+        <div class="modal-actions-between">
+          <button type="button" id="btnResetColors" style="font-size:12px; font-weight:700; color:#64748b; text-decoration:underline;">Reset Colors</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-secondary" data-close="modalSettings">Cancel</button>
+            <button type="button" id="btnSaveSettings" class="btn btn-slate">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Export & Print -->
+  <div id="modalExport" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="exportTitle" class="modal-title">Export &amp; Print</h2>
+        <button type="button" class="close-btn" data-close="modalExport" aria-label="Close">✕</button>
+      </div>
+
+      <div class="form-stack">
+        <button type="button" id="btnPrintPdf" class="action-card action-blue">
+          <div>
+            <div class="action-card-title">Print / Save PDF</div>
+            <div class="action-card-desc">Clean report with logo, details &amp; exact colors</div>
+          </div>
+          <span class="action-badge" style="background:#2563eb;">PDF</span>
+        </button>
+
+        <button type="button" id="btnExportCsv" class="action-card action-emerald">
+          <div>
+            <div class="action-card-title">Export CSV (Excel)</div>
+            <div class="action-card-desc">Includes marks, original marks &amp; status</div>
+          </div>
+          <span class="action-badge" style="background:#059669;">CSV</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: Edit Student -->
+  <div id="modalEdit" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="editTitle" class="modal-title">Edit Student</h2>
+        <button type="button" class="close-btn" data-close="modalEdit" aria-label="Close">✕</button>
+      </div>
+
+      <div class="form-stack">
+        <div>
+          <label for="editName" class="field-label">Student Name</label>
+          <input type="text" id="editName" class="text-input" />
+        </div>
+
+        <div>
+          <label for="editMarks" class="field-label">Marks (0 – <span id="editMaxHint">100</span>)</label>
+          <input type="number" id="editMarks" class="text-input" min="0" />
+          <p id="editOrigHint" class="orig-hint"></p>
+        </div>
+
+        <button type="button" id="btnEditConvertGrace" class="btn btn-amber" style="width:100%; display:none;">
+          Convert to Pass (Grace)
+        </button>
+        <button type="button" id="btnEditRestoreOrig" class="btn btn-secondary" style="width:100%; color:#1e40af; border-color:#bfdbfe; background:#eff6ff; display:none;">
+          Restore Original Marks
+        </button>
+
+        <div class="modal-actions-between" style="padding-top:8px; border-top:1px solid #f1f5f9;">
+          <button type="button" id="btnEditDelete" class="btn btn-danger-soft">Delete</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-secondary" data-close="modalEdit">Cancel</button>
+            <button type="button" id="btnEditSave" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 8: Custom Confirm Dialog -->
+  <div id="modalConfirm" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-sheet" style="max-width:360px;">
+      <div class="modal-header" style="margin-bottom:8px;">
+        <h3 id="confirmTitle" class="modal-title">Confirm Action</h3>
+        <button type="button" class="close-btn" data-close="modalConfirm" aria-label="Close">✕</button>
+      </div>
+      <p id="confirmMessage" style="font-size:13.5px; color:#475569; margin-bottom:16px; line-height:1.45;"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close="modalConfirm">Cancel</button>
+        <button type="button" id="btnConfirmProceed" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =======================================================
+       Student Marks & Grace Manager — Zero-Dependency App
+       ======================================================= */
+    const STORAGE_KEY = "smgm_v3_offline";
+
+    const DEFAULT_COLORS = {
+      passBg: "#dcfce7",
+      passText: "#166534",
+      failBg: "#fee2e2",
+      failText: "#991b1b",
+      convBg: "#dbeafe",
+      convText: "#1e40af"
+    };
+
+    const STARTER_STUDENTS = [
+      { id: "s1", name: "Ayaan Khan", marks: 82, originalMarks: 82, isConverted: false },
+      { id: "s2", name: "Fatima Noor", marks: 29, originalMarks: 29, isConverted: false },
+      { id: "s3", name: "Zaid Ahmed", marks: 35, originalMarks: 28, isConverted: true },
+      { id: "s4", name: "Ayesha Siddiqui", marks: 64, originalMarks: 64, isConverted: false },
+      { id: "s5", name: "Rehan Shaikh", marks: 22, originalMarks: 22, isConverted: false }
+    ];
+
+    let state = {
+      schoolName: "RAHMANIA ENGLISH SCHOOL",
+      assessmentName: "Unit Test 1",
+      className: "Class 5th B",
+      subjectName: "Computer Science",
+      logoDataUrl: "",
+      passingMarks: 35,
+      maxMarks: 100,
+      colors: { ...DEFAULT_COLORS },
+      students: []
+    };
+
+    let editingId = null;
+    let tempLogoUrl = "";
+    let pendingConfirm = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function uid() {
+      return "st_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+    }
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function openModal(id) {
+      $(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      $(id).classList.remove("open");
+    }
+
+    function askConfirm(title, message, onYes) {
+      $("confirmTitle").textContent = title;
+      $("confirmMessage").textContent = message;
+      pendingConfirm = onYes;
+      openModal("modalConfirm");
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        toast("Storage full! Remove large logo image.");
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            colors: { ...DEFAULT_COLORS, ...(parsed.colors || {}) },
+            students: Array.isArray(parsed.students) ? parsed.students : []
+          };
+        } else {
+          state.students = STARTER_STUDENTS.map((s) => ({ ...s }));
+        }
+      } catch (err) {
+        state.students = STARTER_STUDENTS.map((s) => ({ ...s }));
+      }
+    }
+
+    function applyColors() {
+      const root = document.documentElement.style;
+      root.setProperty("--pass-bg", state.colors.passBg);
+      root.setProperty("--pass-text", state.colors.passText);
+      root.setProperty("--fail-bg", state.colors.failBg);
+      root.setProperty("--fail-text", state.colors.failText);
+      root.setProperty("--conv-bg", state.colors.convBg);
+      root.setProperty("--conv-text", state.colors.convText);
+
+      $("legendPassSwatch").style.backgroundColor = state.colors.passBg;
+      $("legendFailSwatch").style.backgroundColor = state.colors.failBg;
+      $("legendConvSwatch").style.backgroundColor = state.colors.convBg;
+    }
+
+    function render() {
+      applyColors();
+
+      // Header Details
+      $("displaySchoolName").textContent = state.schoolName || "School Name";
+      $("displayAssessment").textContent = state.assessmentName || "—";
+      $("displayClass").textContent = state.className || "—";
+      $("displaySubject").textContent = state.subjectName || "—";
+
+      if (state.logoDataUrl) {
+        $("headerLogoImg").src = state.logoDataUrl;
+        $("headerLogoImg").style.display = "block";
+        $("headerLogoPlaceholder").style.display = "none";
+      } else {
+        $("headerLogoImg").src = "";
+        $("headerLogoImg").style.display = "none";
+        $("headerLogoPlaceholder").style.display = "block";
+      }
+
+      $("tableMaxLabel").textContent = state.maxMarks;
+      $("legendPassVal").textContent = state.passingMarks;
+      $("legendFailVal").textContent = state.passingMarks;
+
+      // Table Body
+      const tbody = $("marksTableBody");
+      tbody.innerHTML = "";
+
+      let passCount = 0;
+      let failCount = 0;
+      let convCount = 0;
+
+      if (state.students.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 3;
+        td.className = "empty-state";
+        td.innerHTML = "No students yet. Tap <strong>+ Add</strong> or <strong>Bulk</strong> to begin.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      } else {
+        state.students.forEach((student, idx) => {
+          const isConv = Boolean(student.isConverted);
+          const isFail = !isConv && Number(student.marks) < Number(state.passingMarks);
+
+          let rowClass = "row-pass";
+          if (isConv) {
+            rowClass = "row-conv";
+            convCount++;
+          } else if (isFail) {
+            rowClass = "row-fail";
+            failCount++;
+          } else {
+            passCount++;
+          }
+
+          const tr = document.createElement("tr");
+          tr.className = rowClass;
+          tr.addEventListener("click", () => openEditModal(student.id));
+
+          const tdSr = document.createElement("td");
+          tdSr.className = "col-sr cell-sr";
+          tdSr.textContent = idx + 1;
+
+          const tdName = document.createElement("td");
+          tdName.className = "col-name cell-name";
+          tdName.textContent = student.name;
+
+          const tdMarks = document.createElement("td");
+          tdMarks.className = "col-marks cell-marks";
+
+          const pill = document.createElement("span");
+          pill.className = "mark-pill";
+
+          const num = document.createElement("span");
+          num.className = "mark-num";
+          num.textContent = student.marks;
+          pill.appendChild(num);
+
+          if (isConv) {
+            const orig = document.createElement("span");
+            orig.className = "mark-orig";
+            orig.textContent = `(Orig: ${student.originalMarks})`;
+            pill.appendChild(orig);
+          }
+
+          tdMarks.appendChild(pill);
+          tr.append(tdSr, tdName, tdMarks);
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Summary Strip
+      $("statTotal").textContent = state.students.length;
+      $("statPass").textContent = passCount;
+      $("statFail").textContent = failCount;
+      $("statConv").textContent = convCount;
+
+      // Grace Modal live descriptions
+      $("graceFailDesc").textContent = `${failCount} failed student(s) will become ${state.passingMarks}`;
+      $("graceConvDesc").textContent = `${convCount} grace student(s) can be restored`;
+    }
+
+    /* ---------- Global Modal Close ---------- */
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+      bd.addEventListener("click", (e) => {
+        if (e.target === bd) bd.classList.remove("open");
+      });
+    });
+
+    /* ---------- 1. School & Assessment Details ---------- */
+    function updateLogoPreview(url) {
+      if (url) {
+        $("modalLogoPreview").src = url;
+        $("modalLogoPreview").style.display = "block";
+        $("modalLogoFallback").style.display = "none";
+        $("btnRemoveLogo").style.display = "inline-flex";
+      } else {
+        $("modalLogoPreview").src = "";
+        $("modalLogoPreview").style.display = "none";
+        $("modalLogoFallback").style.display = "block";
+        $("btnRemoveLogo").style.display = "none";
+      }
+    }
+
+    $("headerCard").addEventListener("click", () => {
+      $("inputSchoolName").value = state.schoolName;
+      $("inputAssessment").value = state.assessmentName;
+      $("inputClass").value = state.className;
+      $("inputSubject").value = state.subjectName;
+      tempLogoUrl = state.logoDataUrl;
+      updateLogoPreview(tempLogoUrl);
+      openModal("modalDetails");
+    });
+
+    $("btnUploadLogo").addEventListener("click", () => $("logoInput").click());
+    $("logoInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        tempLogoUrl = ev.target.result;
+        updateLogoPreview(tempLogoUrl);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+    $("btnRemoveLogo").addEventListener("click", () => {
+      tempLogoUrl = "";
+      updateLogoPreview("");
+    });
+    $("btnSaveDetails").addEventListener("click", () => {
+      state.schoolName = $("inputSchoolName").value.trim() || "School Name";
+      state.assessmentName = $("inputAssessment").value.trim();
+      state.className = $("inputClass").value.trim();
+      state.subjectName = $("inputSubject").value.trim();
+      state.logoDataUrl = tempLogoUrl;
+      saveState();
+      render();
+      closeModal("modalDetails");
+      toast("Details saved");
+    });
+
+    /* ---------- 2. Add Student ---------- */
+    $("btnOpenAdd").addEventListener("click", () => {
+      $("addName").value = "";
+      $("addMarks").value = "";
+      $("addMarks").max = String(state.maxMarks);
+      $("addMaxHint").textContent = state.maxMarks;
+      openModal("modalAdd");
+      setTimeout(() => $("addName").focus(), 80);
+    });
+
+    $("formAdd").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("addName").value.trim();
+      let marks = Number($("addMarks").value);
+      if (!name) return;
+      if (Number.isNaN(marks) || marks < 0) marks = 0;
+      if (marks > state.maxMarks) {
+        marks = state.maxMarks;
+        toast(`Marks clamped to max (${state.maxMarks})`);
+      }
+      state.students.push({
+        id: uid(),
+        name,
+        marks,
+        originalMarks: marks,
+        isConverted: false
+      });
+      saveState();
+      render();
+      closeModal("modalAdd");
+      toast("Student added");
+    });
+
+    /* ---------- 3. Bulk Paste ---------- */
+    function parseBulk(text) {
+      const lines = text.split(/\r?\n/);
+      const rows = [];
+      let clamped = 0;
+
+      lines.forEach((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) return;
+
+        // Skip common header row on first line
+        if (idx === 0 && /^(sr\.?\s*no\.?|roll|student\s*name|name)[\s,\t]+(marks?|score|total)/i.test(line)) {
+          return;
+        }
+
+        let name = "";
+        let marks = 0;
+
+        if (line.includes("\t")) {
+          const p = line.split("\t").map((x) => x.trim());
+          if (p.length >= 3 && /^\d+$/.test(p[0])) {
+            name = p[1];
+            marks = Number(p[2]);
+          } else {
+            name = p[0];
+            marks = p[1] !== undefined && p[1] !== "" ? Number(p[1]) : 0;
+          }
+        } else if (line.includes(",")) {
+          const p = line.split(",").map((x) => x.trim());
+          if (p.length >= 3 && /^\d+$/.test(p[0])) {
+            name = p[1];
+            marks = Number(p[2]);
+          } else {
+            name = p[0];
+            marks = p[1] !== undefined && p[1] !== "" ? Number(p[1]) : 0;
+          }
+        } else {
+          name = line;
+          marks = 0;
+        }
+
+        if (!name.trim()) return;
+        if (Number.isNaN(marks) || marks < 0) marks = 0;
+        if (marks > state.maxMarks) {
+          marks = state.maxMarks;
+          clamped++;
+        }
+
+        rows.push({
+          id: uid(),
+          name: name.trim(),
+          marks,
+          originalMarks: marks,
+          isConverted: false
+        });
+      });
+
+      return { rows, clamped };
+    }
+
+    function updateBulkMeta() {
+      const { rows, clamped } = parseBulk($("bulkTextarea").value);
+      $("bulkCount").textContent = rows.length;
+      $("bulkClampNote").textContent = clamped > 0 ? `${clamped} clamped to ${state.maxMarks}` : "";
+    }
+
+    $("btnOpenBulk").addEventListener("click", () => {
+      updateBulkMeta();
+      openModal("modalBulk");
+      setTimeout(() => $("bulkTextarea").focus(), 80);
+    });
+    $("bulkTextarea").addEventListener("input", updateBulkMeta);
+
+    $("btnImportBulk").addEventListener("click", () => {
+      const { rows, clamped } = parseBulk($("bulkTextarea").value);
+      if (rows.length === 0) {
+        toast("No valid student rows found");
+        return;
+      }
+      const mode = document.querySelector('input[name="bulkMode"]:checked').value;
+      state.students = mode === "replace" ? rows : state.students.concat(rows);
+      $("bulkTextarea").value = "";
+      saveState();
+      render();
+      closeModal("modalBulk");
+      toast(clamped > 0 ? `Imported ${rows.length} (${clamped} clamped)` : `Imported ${rows.length} students`);
+    });
+
+    /* ---------- 4. Grace & Actions ---------- */
+    $("btnOpenGrace").addEventListener("click", () => {
+      render();
+      openModal("modalGrace");
+    });
+
+    $("btnConvertAll").addEventListener("click", () => {
+      let count = 0;
+      state.students.forEach((s) => {
+        if (!s.isConverted && Number(s.marks) < Number(state.passingMarks)) {
+          s.originalMarks = s.marks;
+          s.marks = state.passingMarks;
+          s.isConverted = true;
+          count++;
+        }
+      });
+      if (count > 0) {
+        saveState();
+        render();
+        closeModal("modalGrace");
+        toast(`${count} failed student(s) converted to pass`);
+      } else {
+        toast("No failed students to convert");
+      }
+    });
+
+    $("btnUndoAll").addEventListener("click", () => {
+      let count = 0;
+      state.students.forEach((s) => {
+        if (s.isConverted) {
+          s.marks = s.originalMarks;
+          s.isConverted = false;
+          count++;
+        }
+      });
+      if (count > 0) {
+        saveState();
+        render();
+        closeModal("modalGrace");
+        toast(`Restored original marks for ${count} student(s)`);
+      } else {
+        toast("No grace conversions to undo");
+      }
+    });
+
+    $("btnClearAll").addEventListener("click", () => {
+      closeModal("modalGrace");
+      askConfirm("Clear All Data", "Delete all student records permanently? This cannot be undone.", () => {
+        state.students = [];
+        saveState();
+        render();
+        toast("All student data cleared");
+      });
+    });
+
+    /* ---------- 5. Settings & Colors ---------- */
+    $("btnOpenSettings").addEventListener("click", () => {
+      $("inputPassing").value = state.passingMarks;
+      $("inputMax").value = state.maxMarks;
+      $("pickPassBg").value = state.colors.passBg;
+      $("pickPassText").value = state.colors.passText;
+      $("pickFailBg").value = state.colors.failBg;
+      $("pickFailText").value = state.colors.failText;
+      $("pickConvBg").value = state.colors.convBg;
+      $("pickConvText").value = state.colors.convText;
+      openModal("modalSettings");
+    });
+
+    $("btnResetColors").addEventListener("click", () => {
+      $("pickPassBg").value = DEFAULT_COLORS.passBg;
+      $("pickPassText").value = DEFAULT_COLORS.passText;
+      $("pickFailBg").value = DEFAULT_COLORS.failBg;
+      $("pickFailText").value = DEFAULT_COLORS.failText;
+      $("pickConvBg").value = DEFAULT_COLORS.convBg;
+      $("pickConvText").value = DEFAULT_COLORS.convText;
+      toast("Default colors loaded (tap Save)");
+    });
+
+    $("btnSaveSettings").addEventListener("click", () => {
+      const p = Number($("inputPassing").value);
+      const m = Number($("inputMax").value);
+      state.maxMarks = Number.isNaN(m) || m < 1 ? 100 : m;
+      state.passingMarks = Number.isNaN(p) || p < 0 ? 0 : Math.min(p, state.maxMarks);
+      state.colors = {
+        passBg: $("pickPassBg").value,
+        passText: $("pickPassText").value,
+        failBg: $("pickFailBg").value,
+        failText: $("pickFailText").value,
+        convBg: $("pickConvBg").value,
+        convText: $("pickConvText").value
+      };
+      saveState();
+      render();
+      closeModal("modalSettings");
+      toast("Settings saved");
+    });
+
+    /* ---------- 6. Export & Print ---------- */
+    $("btnOpenExport").addEventListener("click", () => openModal("modalExport"));
+
+    $("btnPrintPdf").addEventListener("click", () => {
+      closeModal("modalExport");
+      setTimeout(() => window.print(), 150);
+    });
+
+    $("btnExportCsv").addEventListener("click", () => {
+      if (state.students.length === 0) {
+        toast("No students to export");
+        return;
+      }
+      const rows = [
+        ["School", `"${(state.schoolName || "").replace(/"/g, '""')}"`],
+        ["Assessment", `"${(state.assessmentName || "").replace(/"/g, '""')}"`],
+        ["Class", `"${(state.className || "").replace(/"/g, '""')}"`],
+        ["Subject", `"${(state.subjectName || "").replace(/"/g, '""')}"`],
+        [],
+        ["Sr. No.", "Student Name", "Marks", "Original Marks", "Status"]
+      ];
+      state.students.forEach((s, i) => {
+        const status = s.isConverted
+          ? "Grace (Converted)"
+          : Number(s.marks) < Number(state.passingMarks)
+          ? "Fail"
+          : "Pass";
+        rows.push([i + 1, `"${String(s.name).replace(/"/g, '""')}"`, s.marks, s.originalMarks, status]);
+      });
+
+      const csv = rows.map((r) => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${(state.assessmentName || "marks").toLowerCase().replace(/[^a-z0-9]+/g, "_")}_results.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      closeModal("modalExport");
+      toast("CSV downloaded");
+    });
+
+    /* ---------- 7. Edit Student ---------- */
+    function openEditModal(id) {
+      const s = state.students.find((x) => x.id === id);
+      if (!s) return;
+      editingId = id;
+
+      $("editName").value = s.name;
+      $("editMarks").value = s.marks;
+      $("editMarks").max = String(state.maxMarks);
+      $("editMaxHint").textContent = state.maxMarks;
+
+      const isConv = Boolean(s.isConverted);
+      const isFail = !isConv && Number(s.marks) < Number(state.passingMarks);
+
+      if (isConv) {
+        $("editOrigHint").textContent = `Original marks before grace: ${s.originalMarks}`;
+        $("editOrigHint").style.display = "block";
+        $("btnEditRestoreOrig").style.display = "inline-flex";
+        $("btnEditConvertGrace").style.display = "none";
+      } else if (isFail) {
+        $("editOrigHint").style.display = "none";
+        $("btnEditConvertGrace").style.display = "inline-flex";
+        $("btnEditRestoreOrig").style.display = "none";
+      } else {
+        $("editOrigHint").style.display = "none";
+        $("btnEditConvertGrace").style.display = "none";
+        $("btnEditRestoreOrig").style.display = "none";
+      }
+
+      openModal("modalEdit");
+    }
+
+    $("btnEditSave").addEventListener("click", () => {
+      const s = state.students.find((x) => x.id === editingId);
+      if (!s) return;
+      const name = $("editName").value.trim();
+      let marks = Number($("editMarks").value);
+      if (!name) {
+        toast("Name cannot be empty");
+        return;
+      }
+      if (Number.isNaN(marks) || marks < 0) marks = 0;
+      if (marks > state.maxMarks) marks = state.maxMarks;
+
+      s.name = name;
+      if (marks !== Number(s.marks)) {
+        s.marks = marks;
+        s.originalMarks = marks;
+        s.isConverted = false;
+      }
+      saveState();
+      render();
+      closeModal("modalEdit");
+      toast("Student updated");
+    });
+
+    $("btnEditConvertGrace").addEventListener("click", () => {
+      const s = state.students.find((x) => x.id === editingId);
+      if (!s) return;
+      s.originalMarks = s.marks;
+      s.marks = state.passingMarks;
+      s.isConverted = true;
+      saveState();
+      render();
+      closeModal("modalEdit");
+      toast(`${s.name} converted to pass`);
+    });
+
+    $("btnEditRestoreOrig").addEventListener("click", () => {
+      const s = state.students.find((x) => x.id === editingId);
+      if (!s) return;
+      s.marks = s.originalMarks;
+      s.isConverted = false;
+      saveState();
+      render();
+      closeModal("modalEdit");
+      toast("Original marks restored");
+    });
+
+    $("btnEditDelete").addEventListener("click", () => {
+      const s = state.students.find((x) => x.id === editingId);
+      if (!s) return;
+      closeModal("modalEdit");
+      askConfirm("Delete Student", `Remove "${s.name}" from the list?`, () => {
+        state.students = state.students.filter((x) => x.id !== s.id);
+        saveState();
+        render();
+        toast("Student deleted");
+      });
+    });
+
+    /* ---------- 8. Confirm Modal ---------- */
+    $("btnConfirmProceed").addEventListener("click", () => {
+      if (typeof pendingConfirm === "function") pendingConfirm();
+      pendingConfirm = null;
+      closeModal("modalConfirm");
+    });
+
+    /* ---------- Boot ---------- */
+    loadState();
+    render();
+  </script>
+</body>
+</html>
+```
